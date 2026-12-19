@@ -17,6 +17,7 @@ SKILL_DIR = REPO_ROOT / "skills" / "megacook-3d"
 SKILL_MD = SKILL_DIR / "SKILL.md"
 CONTACT_SHEET = SKILL_DIR / "scripts" / "contact_sheet.py"
 VIDEO_POPS = SKILL_DIR / "scripts" / "video_pops.py"
+FRAME_STATS = SKILL_DIR / "scripts" / "frame_stats.py"
 
 
 class TestSkillSpec(unittest.TestCase):
@@ -101,6 +102,39 @@ class TestContactSheetScript(unittest.TestCase):
             by_src = {Path(t["source"]).name: t for t in data["tiles"]}
             self.assertGreater(by_src["a.png"]["pure_black_pct"], 0.4)
             self.assertGreater(by_src["b.png"]["pure_white_pct"], 1.5)
+
+
+class TestFrameStatsScript(unittest.TestCase):
+    def test_detects_overexposed_soft_noiseless_candidate(self) -> None:
+        rng = np.random.default_rng(3)
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            ref_dir = tmp / "ref"
+            cand_dir = tmp / "cand"
+            ref_dir.mkdir()
+            cand_dir.mkdir()
+            gradient = np.tile(np.linspace(0, 1, 160), (120, 1))
+            for idx in range(3):
+                edges = ((np.arange(160) // 8 + idx) % 2 * 60)[None, :].repeat(120, axis=0)
+                ref = np.clip(15 + gradient * 150 + edges + rng.normal(0, 6, (120, 160)), 0, 255)
+                cand = np.clip(120 + gradient * 150, 0, 255)
+                Image.fromarray(np.stack([ref] * 3, axis=2).astype(np.uint8), mode="RGB").save(ref_dir / f"{idx}.png")
+                Image.fromarray(np.stack([cand] * 3, axis=2).astype(np.uint8), mode="RGB").save(cand_dir / f"{idx}.png")
+
+            res = subprocess.run(
+                [sys.executable, str(FRAME_STATS), "--ref", str(ref_dir), "--cand", str(cand_dir), "--width", "160"],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            report = json.loads(res.stdout)
+            delta = report["delta_candidate_minus_reference"]
+            self.assertEqual(report["reference"]["frames"], 3)
+            self.assertGreater(delta["luma_p50"], 20)
+            self.assertGreater(delta["shadow_floor_p0_5"], 50)
+            self.assertGreater(delta["clipped_white_pct"], 5)
+            self.assertLess(delta["sharpness_laplacian_var"], 0)
+            self.assertLess(delta["noise_sigma"], -2)
 
 
 class TestVideoPopsScript(unittest.TestCase):

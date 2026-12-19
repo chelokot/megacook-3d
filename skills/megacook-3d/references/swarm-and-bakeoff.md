@@ -8,6 +8,12 @@ Keep **one canonical owner** (the Lead / Tech Director):
 - Owns the **Style Bible**, canonical scene/repo, camera harness, acceptance criteria, and final merges.
 - Personally inspects every rendered deliverable and audits specialist diffs for shortcuts before merging.
 - Delegates focused bursts to specialists instead of dumping the whole project onto an uncoordinated swarm.
+- **Builds the perceptual anchors personally** (the face and eyes, the hero sequence). A swarm adds throughput, not taste: in practice a focused lead with a fast loop and blind critics beat long specialist swarms on every taste-critical anchor.
+
+**Rules for every builder child:**
+1. It renders and inspects its own output through the shared harness and returns a before/after sheet plus an honest verdict. "Written but not rendered" is an unfinished task.
+2. Its scope fits one context (roughly 30–45 minutes of work). A child that needs a context handoff had the wrong scope.
+3. After merging, the lead verifies integration in the final render: materials, textures and clips are actually wired, and clearance holds across all garment and limb pairs.
 
 ## 2. Divergent Bakeoff (V1–V4) Before Committing
 
@@ -41,6 +47,8 @@ Trigger an immediate clean reset when:
 - The chosen engine/renderer fights the visual goal (e.g., CPU Cycles bottlenecking an interactive world, or primitive math scripts hitting a plasticine wall).
 
 **Reset procedure:** Preserve what actually works (approved meshes, palettes, reference board, lessons learned), archive the dead branch, start fresh on the cleaner architecture/representation, and re-run the fast loop.
+
+**Scope:** A reset applies to code, pipelines and representations, never to the user's approved forms, proportions or taste decisions. The new stack first reproduces the approved form (port, remesh or convert) in an isolated bakeoff and replaces canon only after winning a blind A/B on the anchor. Re-sculpting an approved subject from scratch loses its charm even when it wins on cleanliness.
 
 ## 5. Human Review Hygiene
 

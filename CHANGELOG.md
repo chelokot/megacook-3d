@@ -2,6 +2,27 @@
 
 All notable changes to `megacook-3d` are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-19
+
+Lessons from the first real runs (a stylized game character and a photoreal first-person parkour demo): agents judged crops while the full frame failed, graded their own work, stopped on green tests, re-sculpted approved forms from scratch, and used assets the user had forbidden.
+
+### Added
+- Non-Negotiables: full frame in motion next to the real thing; an honest verdict on every image shown; a definition of done in which tests and invariants are necessary but never sufficient; asset policy as a hard constraint.
+- Phase 0A: essence statement, 1–3 perceptual anchors that gate everything else, asset policy, a two-stage "match, then exceed" bar, and `work/verdicts.md` with the user's verdicts verbatim.
+- Phase 2: a gestalt look before any defect list, and a "that's not it" protocol that stops building and rewrites the brief.
+- Blind critic v2: PASS 0 on full frames and clips, neutral file names, identical framing, mandatory real frames for photoreal sets, defects ranked by impact with a separate minor bucket.
+- `scripts/frame_stats.py`: luminance percentiles, shadow floor, clipping, saturation, local contrast, sharpness and noise of candidate frames or clips against reference footage, with a synthetic test.
+- Motion invariants: foot-slide in every locomotion mode, airborne secondary motion, landings, IK target continuity, clearance across every garment and limb pair.
+- Audio realism against a reference recording; design-lexicon entries for character faces, first-person presence and new slop tells; known engine and harness pitfalls; delegation rules (the lead builds the anchors, children render their own output and fit one context); an infrastructure time-box; context hygiene.
+
+### Changed
+- The 2-round pivot rule is now a mechanical trigger based on the full-frame blind jury, and a pivot must first reproduce the approved form in an isolated bakeoff before replacing canon.
+- Zero sunk-cost resets apply to code, pipelines and representations, never to approved forms or taste decisions.
+- Identity Lock takes identity from the user's references and explicit approvals, never from the last attempt.
+
+### Removed
+- The default cap of 4 Gauntlet rounds per milestone.
+
 ## [1.0.0] - 2026-12-18
 
 Initial public release of the `megacook-3d` Agent Skill.

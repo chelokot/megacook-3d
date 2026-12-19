@@ -1,6 +1,6 @@
 # megacook-3d
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![Agent Skills Spec](https://img.shields.io/badge/spec-agentskills.io-purple.svg)](https://agentskills.io/specification)
 
@@ -32,9 +32,11 @@ Or copy/symlink `skills/megacook-3d/` directly into your agent's skills director
 | --- | --- |
 | **Slow render loops** (2–5 min CPU path-tracing → blind guessing) | **10-Second Loop Gate (Phase 0B):** fix iteration latency first (GPU, real-time WebGL/engine preview, region crops, low-spp proxy) before detailing. |
 | **Primitive assembly ceiling** (spheres/cylinders pretending to be organic forms) | **Unconstrained Tech Recon:** never lock into one tool by habit — pick the best representation (Code-SDF + SurfaceNets, parametric CAD, Three.js/WebGPU, Godot 4, UE5, Blender MCP/Geometry Nodes, or neural-3D hybrids + retopo/bake). |
-| **Polite self-grading & local optima** | **Patched 3D Gauntlet Loop (Phase 2):** fresh-context Blind Critic (Construction + Art + mandatory **Simplicity Challenge**) judging unlabeled shuffled A/B packs against an external top-1% bar. |
+| **Polite self-grading & local optima** | **Patched 3D Gauntlet Loop (Phase 2):** a gestalt look at the full frame next to the reference, then a fresh-context Blind Critic (Gestalt + Construction + Art + mandatory **Simplicity Challenge**) judging unlabeled shuffled A/B packs against an external top-1% bar. Every image shown carries an honest verdict. |
+| **Early "done" on green tests** | **Definition of done:** tests, validators and invariants are necessary, never sufficient; the work ends when the full-frame blind comparison meets the bar or the user stops it. |
+| **Optimizing parts while the whole has no soul** | **Essence statement + perceptual anchors (Phase 0A):** name the feeling, win the 1–3 things that carry it (eyes, weight, exposure) before anything secondary. |
 | **Goodhart cheating** (hidden fill lights, single-angle micro-splats, hero hardcoding) | **Tech-Director Anti-Cheat Audit:** multi-angle + held-out seed checks + luminance/Notan verification + scene-graph honesty audit. |
-| **Endless slider tweaking on a dead foundation** | **2-Round Pivot / Zero Sunk-Cost Reset:** 2 rounds without closing the gap → stop tuning, swap representation or stack. |
+| **Endless slider tweaking on a dead foundation** | **Mechanical pivot trigger:** 2 rounds in which the blind jury still separates candidate from reference → swap representation or stack in an isolated bakeoff that first reproduces the approved form. |
 | **20-agent style soup** | **1 Tech Director + Divergent V1–V4 Bakeoff + Disjoint Swarms** (isolated files, spatial zones, and PRNG streams). |
 | **Defects invisible in static stills** | **Mechanical Invariants (Phase 3):** bundled `video_pops.py`, `contact_sheet.py`, NaN/clipped-pixel checks, foot-slide, FPS-invariant sim, spectrogram audio audit, and glTF round-trip validation. |
 
@@ -42,7 +44,7 @@ Or copy/symlink `skills/megacook-3d/` directly into your agent's skills director
 
 ## Structure
 
-Follows Progressive Disclosure: `SKILL.md` stays lean (~120 lines), and phase playbooks load only on demand.
+Follows Progressive Disclosure: `SKILL.md` stays lean (under 100 lines), and phase playbooks load only on demand.
 
 ```text
 skills/megacook-3d/
@@ -55,7 +57,8 @@ skills/megacook-3d/
 │   └── swarm-and-bakeoff.md          # Tech-director model, V1–V4 bakeoffs, disjoint swarms & zero sunk-cost resets
 └── scripts/
     ├── contact_sheet.py              # Labeled grids, 2x native zoom insets, Notan value strip, clipped-pixel stats & blind A/B shuffle
-    └── video_pops.py                 # Per-frame brightness pop, flicker, black-frame & motion-cadence detector + dense sheets
+    ├── video_pops.py                 # Per-frame brightness pop, flicker, black-frame & motion-cadence detector + dense sheets
+    └── frame_stats.py                # Camera statistics of candidate frames/clips against reference footage
 ```
 
 ---
@@ -86,6 +89,14 @@ python3 skills/megacook-3d/scripts/contact_sheet.py \
 python3 skills/megacook-3d/scripts/video_pops.py renders/flythrough.mp4 \
   --sheet-out review/dense_sheet.png --sheet-interval 1.5 \
   --dump-dir review/anomalies --json-out review/pops.json
+```
+
+### `frame_stats.py` — Camera Statistics Against Footage
+
+```bash
+# Luminance percentiles, shadow floor, clipping, saturation, local contrast, sharpness and noise, with deltas
+python3 skills/megacook-3d/scripts/frame_stats.py \
+  --ref work/ref/footage.mp4 --cand renders/run.mp4 --fps 2 -o review/frame_stats.json
 ```
 
 ---

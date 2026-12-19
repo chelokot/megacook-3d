@@ -11,6 +11,8 @@ Check what is actually available before committing to a stack:
 
 ## 2. Tech-Agnostic Representation & Stack Picker
 
+Filter every option below through the asset policy recorded in Phase 0A: neural-3D generators, scans/splats, stock or CC0 libraries, mocap and recorded audio are candidates **only if the user allows them**. Never recommend a route that breaks a stated constraint (for example scans when the user asked for procedural).
+
 Match the representation to the problem's hardest bottleneck — and freely combine tools in a hybrid pipeline (e.g., generate/sculpt in Tool A, optimize/rig in Tool B, render/ship in Tool C):
 
 | Bottleneck / Goal | Avoid (Low Ceiling) | High-Leverage SOTA Options |
@@ -43,3 +45,15 @@ Lock repeatability in Phase 0B so before/after comparisons are pixel-registered:
 2. Keep one single-command script (e.g., `./see.sh`) that rebuilds, captures fixed views, and calls `scripts/contact_sheet.py` to output a labeled comparison + `2x` crop + Notan strip.
 3. On Linux headless hosts, run real-time engines/browsers through an isolated virtual display (e.g., headless Weston / GNOME / Xvfb + Vulkan/GL) with explicit GPU flags (watch for NVIDIA Vulkan presentation hangs under nested compositors — verify GL/EGL fallback if WebGL freezes).
 4. Isolate RNG streams per asset/region so editing one boulder never reshuffles scattered grass or moss across the scene.
+5. Include the **delivery framing** (the full frame the viewer will see, plus a fixed clip for anything that moves) in the camera set, so the gestalt gate is one command away.
+
+## 5. Known Engine & Harness Pitfalls
+
+Each of these has cost real debugging detours:
+- **Godot runtime `GLTFDocument` import** generates no mipmaps: fur sparkles and fine textures show moiré. Import through the editor pipeline or generate mipmaps.
+- **Godot soft shadows (PCSS)** stipple without TAA.
+- **Transmission/subsurface** looks flat unless its light casts shadows.
+- **Vertex colors** of the first GLB surface can be ignored on import; verify them in the engine, not only in the DCC.
+- **Auto-exposure metered from the bloom pass** discards midtones; meter from the scene buffer.
+- **Headless Chrome on NVIDIA** needs the EGL vendor file plus `--use-angle=gl-egl` for WebGL.
+- **ffmpeg builds without libx264:** fall back to `libopenh264` (or `ffv1` for lossless analysis clips).

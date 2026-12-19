@@ -10,6 +10,8 @@ Before touching code or DCC tools, translate vague or emotional requests into ex
 | "Feels flat / plastic / low-res" | Add PBR roughness separation, directional key+rim contrast, normal/bump micro-structure, bevel/chamfer edge catches, subsurface/translucency on foliage/skin | Blaming texture resolution when the real culprit is omnidirectional fill lighting destroying form shadows |
 | "Make it alive / organic" | Break symmetry, layer primary/secondary/tertiary forms, add multi-species scatter with non-repeating silhouettes, shared wind field with vertex weights, secondary cloth/hair/particle motion | Copy-pasting rotated clones with uniform random jitter (jitter never rescues a repeated shape) |
 | "Match this concept / screenshot" | Preserve silhouette hierarchy, color-temperature opposition, and proportional ratios; reconstruct physically plausible 3D joinery where 2D art cheats | Pixel-loss overfitting (Goodhart) or blindly copying impossible 2D perspective/floating attachments into 3D |
+| "It has no soul / that's not it / I don't feel it" | Stop building. Put the full frame next to the reference, name in plain words where the feeling breaks, rewrite the essence statement and pick the 1–3 perceptual anchors that carry it | Answering with more assets, more detail or a better metric on parts; the complaint is always about the whole |
+| "Make it look like real footage" | Full-frame camera statistics matched to the footage (exposure, shadow floor, highlight roll-off, sharpness, grain, lens), plausible dirt and irregularity, a living world beyond the subject, body presence for first-person views | Per-asset realism that still reads as a level editor in the full frame |
 | "Build a whole world / game look" | Lock one shared Style Bible (palette, bevel language, roughness range, lighting rig, color management) before building any asset | Letting parallel agents invent clashing art styles ("Frankenstein asset soup") |
 
 ## 2. Building an Unarguable External Bar
@@ -39,6 +41,8 @@ When upgrading an existing model, character, or scene:
    - **Must survive:** proportions, silhouette landmarks, facial expression/archetype, key costume/prop beats, signature palette.
    - **May change:** mesh resolution, surface craft, shaders, lighting, rig/physics, secondary detail.
 3. Keep `00-baseline` immutable. Every rework review compares against both the target bar and `00-baseline` so upgrades never mutate the subject into an unrecognizable stranger.
+4. **Identity comes from the user.** The identity source is the user's reference or an asset the user explicitly approved. "Better than the last attempt" or "less bad, but still slop" is not approval. Keep `work/verdicts.md` with every user verdict verbatim and dated; never label anything "approved" without a matching line there.
+5. When reworking an earlier attempt, also list what *was wrong* with it against the reference, so those traits are not locked in by accident.
 
 ## 5. The 3D AI-Slop Tell-List (Hunt and Kill on Sight)
 
@@ -52,3 +56,13 @@ Flag and fix immediately whenever any of these appear:
 6. **Overbuilt meaningless noise:** stacked rings, spikes, random greebles, or competing bevel layers that add polygon clutter without improving silhouette, shading, or structural story.
 7. **Linear robotic motion:** constant-velocity keyframes, 1-frame dead stops, uninterpolated path snapping, or hanging lanterns/cloth shearing like parallelograms in wind.
 8. **Metric-hacked artifacts:** single-camera point-cloud/micro-splat mosaics, world-space color blotch lattices, or `if object == hero` special-casing that breaks from any other angle or seed.
+9. **Dead character faces:** stacked-disc "target" eyes, a permanent grin, eyes that do not converge, expressions that only read through head motion.
+10. **Level-editor worlds:** empty rectangular surfaces with props sprinkled on top, perfect window grids, box cars, a dead city, uniform light with no exposure drama, no sense of danger or scale.
+11. **Synthetic sound:** noise-generator wind, crowds or breath without real onsets and room; it reads as AI slop even when the spectrogram looks sane.
+12. **Celebrating the validator:** presenting triangle counts, "0 errors" or passing tests as if they were the result.
+
+## 6. Craft Notes That Carried Real Wins
+
+- **Character eyes and face:** one globe surface carrying iris and cornea, with lids sliding over it; the upper lid covers the top of the iris; the eye sits in a socket framed by brow and cheek; both eyes converge; one clean catchlight plus a wet line. Expression must read with the head locked: cheeks and lower lids move with the mouth, each emotion has a distinct mouth shape, and the eyes lead a head turn.
+- **Hands and garments:** one hand mesh with per-finger joints and different curl depths; garments with real thickness; fastenings that could be built (buckle hole, keeper, strap end).
+- **First-person presence:** own shadow, weight transfer, contact with the surface, exposure to the drop, and camera impact on landing carry the feeling far more than distant detail.
