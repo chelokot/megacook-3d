@@ -6,7 +6,7 @@ license: MIT
 compatibility: Any agent with a shell. The bundled gap.py and look.py need uv (or Python 3.10+ with Pillow, numpy and OpenCV); gap.py needs ffmpeg, look.py the claude or codex CLI.
 metadata:
   author: chelokot
-  version: "2.1.0"
+  version: "2.1.1"
   repository: https://github.com/chelokot/megacook-3d
 ---
 
