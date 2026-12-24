@@ -8,9 +8,7 @@ Rewritten from evidence: four multi-day projects traced through their transcript
 
 ### Added
 - `scripts/look.py`: four critics with empty context, one narrow question each, plus a neutral gate that also scores professional work, an optional comparison with a reference, and a warning about stale renders. 75% of a demanding user's complaints found, against 46% for one general question and 57% for four. It joins the findings of all rounds into one ranked list of what is still open, because in a trial the agent ignored a fault that critics had named round after round.
-- `scripts/motion.py`: jerk heat map of a finished clip and strips of consecutive frames at the worst spots.
-- `scripts/clash.py`: every pair of parts, every frame of every animation, for `.glb` and simulation dumps.
-- `scripts/compass.py`: position inside the distribution of real examples for pictures or any measurements, calibrated by leaving each example out, with sealed metrics.
+- `references/measuring.md`: distributions of real examples, masks, motion with a cause, clipping, audits of your own correctors, and how a check that says "clean" lies. The instruments themselves are left to the model.
 - `references/procedural.md`: procedural first, recordings for what is a recording, and a table of representations that make bad results hard to produce.
 - `references/long-run.md`: a day of autonomous work.
 
@@ -20,7 +18,7 @@ Rewritten from evidence: four multi-day projects traced through their transcript
 - Generated meshes, textures and stock packs are no longer recommended. They need the user's word.
 
 ### Removed
-- `contact_sheet.py`, `video_pops.py` and `frame_stats.py`, replaced by the tools above.
+- `contact_sheet.py`, `video_pops.py` and `frame_stats.py`. Agents write such tools themselves, shorter and for the scene at hand.
 - Lists of current products, the V1 to V4 bakeoff protocol and the swarm rules.
 
 ## [1.1.0] - 2026-12-19

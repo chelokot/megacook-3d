@@ -15,6 +15,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: python3 -m pip install numpy pillow opencv-python-headless embreex
+        run: python3 -m pip install pillow
       - name: Run skill validation and script tests
         run: python3 -m unittest discover -s tests -v

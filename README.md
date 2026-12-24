@@ -23,7 +23,7 @@ Then we gave 34 of those pictures to the same model with an empty context, and c
 
 Twelve seconds per look. Wrong proportions, the kind that cost the user five rounds about one neck, went from 8% to over 60%. On genres that were held out while the questions were written, the narrow questions found 79%. Details and limits: [looking.md](./skills/megacook-3d/references/looking.md).
 
-The skill is that finding turned into a working day: fresh critics with narrow questions, a calibrated gate that also scores the bar, detectors for what stills cannot show, one ledger of open defects, and a push to change the method when rounds stop paying.
+The skill is that finding turned into a working day: fresh critics with narrow questions, a calibrated gate that also scores the bar, what to measure where eyes adapt, one list of open defects, and a push to change the method when rounds stop paying.
 
 ## Does it make better pictures?
 
@@ -37,7 +37,7 @@ What 2.0 demonstrably adds is that defects get named without the user. The trial
 npx skills add chelokot/megacook-3d -g
 ```
 
-Or link `skills/megacook-3d/` into your agent's skills folder. The tools run with [uv](https://docs.astral.sh/uv/), which fetches what they need; `look.py` also needs the `claude` or `codex` command line tool.
+Or link `skills/megacook-3d/` into your agent's skills folder. `look.py` runs with [uv](https://docs.astral.sh/uv/) and needs the `claude` or `codex` command line tool.
 
 ## What is inside
 
@@ -49,23 +49,19 @@ Or link `skills/megacook-3d/` into your agent's skills folder. The tools run wit
 | [procedural.md](./skills/megacook-3d/references/procedural.md) | Procedural first, representations that make bad results hard, light, speed |
 | [taste.md](./skills/megacook-3d/references/taste.md) | What strong work has, what gives slop away, what people mean by "plastic" |
 | [long-run.md](./skills/megacook-3d/references/long-run.md) | A day alone: memory on disk, rhythm, other agents, delivery |
+| [look.py](./skills/megacook-3d/scripts/look.py) | The only tool: fresh critics, the gate, and the memory of what is still open |
 
 ```bash
-cd skills/megacook-3d/scripts
-
-uv run look.py shot.png face.png --bar shipped/*.jpg --match reference.png   # ranked defects and a gate
-uv run motion.py clip.mp4 -o motion/                                         # where it trembles, snaps, pops
-uv run clash.py hero.glb                                                     # every pair of parts, every frame
-uv run compass.py --ref shipped/ --cand shot.png                             # where it leaves the real distribution
+uv run skills/megacook-3d/scripts/look.py shot.png face.png --bar shipped/*.jpg --match reference.png
 ```
+
+There are no detectors for motion or clipping on purpose. We wrote them, and in the trial nobody used the clipping one: the agent that needed such a check wrote twenty lines for its own scene and found two real faults. The skill says what to check and where checks lie, and the model builds the instrument.
 
 ## Tests
 
 ```bash
-uv run --no-project --python 3.12 --with numpy,pillow,opencv-python-headless,embreex python -m unittest discover -s tests
+uv run --no-project --with pillow python -m unittest discover -s tests
 ```
-
-Each detector has to find a defect injected into a synthetic clip, model or table, and has to stay silent on the clean twin.
 
 ## License
 

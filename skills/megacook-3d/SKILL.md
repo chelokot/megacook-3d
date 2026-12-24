@@ -3,7 +3,7 @@ name: megacook-3d
 description: >-
   Long autonomous loop for making 3D that a demanding human would call great: characters, worlds, props, shaders, animation, films and game visuals, in any engine or language, procedural by default. Use whenever the user asks to create, match, rework, animate or unslop anything 3D, or complains that a render looks bad, plastic, dead, jerky, clipped, flat or like AI slop. Brings the questions, critics and measurements that expose defects an agent has on screen and does not report, so that it finds and fixes them itself for hours without the user pointing at them.
 license: MIT
-compatibility: Any agent with a shell. Bundled tools run with uv (Python 3.10+); look.py needs the claude or codex CLI.
+compatibility: Any agent with a shell. The bundled look.py needs uv or Python 3.10+ with Pillow, and the claude or codex CLI.
 metadata:
   author: chelokot
   version: "2.0.0"
@@ -42,10 +42,10 @@ Then get the time from edit to honest picture under about ten seconds. Everythin
 
 Run it for as long as you were given: hours, a day. A finished round is not a reason to stop or to report.
 
-1. **Look with fresh eyes.** Full frame at delivery size, large crops of the anchors, the clip through the motion detector:
+1. **Look with fresh eyes.** Full frame at delivery size, large crops of the anchors, and for anything that moves strips of consecutive frames where it jerks most:
    ```
    uv run scripts/look.py shot.png face.png --bar bar/*.jpg --match reference.png
-   uv run scripts/motion.py clip.mp4 -o work/motion && uv run scripts/look.py work/motion/clip.motion.png --lens motion
+   uv run scripts/look.py strips.png --lens motion
    ```
    Four critics with empty context judge one thing each, a fifth is asked whether to show it to the client, and the same is asked about the bar. The tool remembers every round and prints what is still open, worst first, and in how many rounds it was already named. How to look, and what critics still miss: [looking.md](./references/looking.md).
 2. **Look yourself, second.** Beside the rival at the same size. Write the worst thing in the frame before you think about your last edit. Then: *the user has just replied "this is bad": what do they mean?*
@@ -79,13 +79,6 @@ You are done when fresh critics, asked the neutral question, put it level with t
 
 ## Tools
 
-They run with `uv run`, or with any Python that has the packages named at the top of the file. `--help` explains each.
+[look.py](./scripts/look.py) is the only one that comes with the skill, because fresh eyes and a memory of what they said are the two things you do not give yourself. It runs with `uv run`, or with any Python that has Pillow.
 
-| Tool | Answers |
-| --- | --- |
-| [look.py](./scripts/look.py) | What is wrong with this picture, ranked, and is it ready next to the bar? |
-| [motion.py](./scripts/motion.py) | Where does this clip tremble, snap, pop or skip? Gives strips of consecutive frames at the worst spots. |
-| [clash.py](./scripts/clash.py) | Which parts pass through each other, in any frame of any animation? |
-| [compass.py](./scripts/compass.py) | On which axes does this leave the distribution of real examples? Pictures, or any measurements of your own. |
-
-They are a start and not a boundary. The best instruments in these projects were written on the spot for one question, tested on a known-bad case, and thrown away.
+Every other instrument you write yourself, for this scene and this question: what trembles, what passes through what, how far the face is from real ones. Yours will be shorter and fit better than anything that could be packed here. [measuring.md](./references/measuring.md) says what to measure and where such checks lie. Show each one a known-bad case before you believe it.

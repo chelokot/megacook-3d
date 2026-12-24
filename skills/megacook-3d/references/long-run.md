@@ -37,7 +37,7 @@ One queue for the graphics card. Watch disk, memory and leftover processes. Stop
 
 1. Rebuild from nothing with the command the user will run, in the window, device and frame rate they will use; for a game, play it, and watch the neighbours of what you fixed.
 2. All variants, levels of detail, animations and states, not only the ones you worked on.
-3. Fresh critics with the neutral question, beside the bar. Motion detector on the final clip. Clash on the final model.
+3. Fresh critics with the neutral question, beside the bar. Your motion and clipping checks on the final files, not on the working ones.
 4. Read the open list and `verdicts.md` as if you were the user.
 
 ## The message

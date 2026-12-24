@@ -8,7 +8,7 @@ Taste says "looks fine". A table of real examples says "the chin is wider than o
 
 1. Collect many independent real examples: faces, buildings, gaits, frames of released games. Fifteen or more; ten frames from one video are one example.
 2. Measure many things about each, on the final picture or the final motion as the viewer gets them, not on your source parameters. A landmark model, a segmentation, a pose estimator or a depth model turns pictures into tables.
-3. Measure yours the same way and sort by how far outside it is: `uv run scripts/compass.py --ref people.json --cand mine.json`. For frames and clips there are 29 built-in image features: `--ref bar/ --cand render.png`.
+3. Measure yours the same way and sort by how far outside it is, in units of the spread of the real ones. Then put each real example through the same test against the others: that tells how many outliers are normal.
 4. Compare with each *family* separately when the style is a mix. Stylised between photo, game and cartoon is fine; outside all three is a defect.
 5. Behaviour too. In 65,000 real frames of smiling, the invented smirk that felt creepy occurred zero times.
 
@@ -33,7 +33,7 @@ Taste says "looks fine". A table of real examples says "the chin is wider than o
 - **Measure in the frame the viewer uses.** Attached parts relative to their parent, amplitude and number of reversals. A nose looked still in the world and moved 0.75 cm on the face, 78 reversals. Better than lowering an amplitude is removing the possibility: fuse the part.
 - **Contacts**: planted feet, gripping hands and seated bodies have zero slip against what they touch, in every mode, turn, start, stop and landing.
 - **Independence**: the same shot started from two different histories must be equal; so must 30, 60 and 144 updates per second. Loop seams count as frames.
-- `motion.py` finds what is visible in the finished clip. It cannot see clipping, blurred areas and small parts, and a moving camera raises the unrest of everything, so bring a trusted clip with a similar camera as `--ref`.
+- **Search the finished clip without knowing the scene.** Dense optical flow, its change from frame to frame, minus the motion of the camera, ignoring cuts. Take the few worst spots in time and place and lay out eight consecutive frames of each, one row per spot. In eight seconds this found the braid in a film that had been delivered as clean. It is blind to small parts, blur, flat surfaces and clipping, and a moving camera raises everything, so compare with a clip that you trust.
 
 ## Your own correctors
 
@@ -45,7 +45,7 @@ Anything that pushes geometry after the fact (anti-clipping, grip, foot locking,
 
 ## Parts, relations and places
 
-- `clash.py` tests all pairs in all frames. Pair lists written by hand missed the pair that clipped. Simulated cloth and engine-side poses go in as an `.npz` dump.
+- **Clipping: all pairs of parts, all frames, on the geometry that is really drawn**, after skinning and simulation. Lists of pairs written by hand missed exactly the pair that clipped. Pairs that cross in the rest pose are either joined on purpose or broken at the source; decide once. Nothing else sees a part swallowed whole or a finger in the palm of its own mesh. Twenty lines written for one still life found a loupe floating in the air and a spoon through the glass, which the agent admitted it would have missed.
 - **Enumerate neighbours.** One small scene for each "A stands next to B": road into tunnel, forest beside city, wall on slope. In one map 104 such cases exposed 12 broken groups that nobody had seen in the big picture.
 - **Derive colliders, contacts and shadows from the drawn geometry**, and check both ways: nothing solid without something visible, nothing visible and heavy without something solid.
 - **See the whole set at once.** Sameness of a hundred items appears only in the set. Cut-outs show their errors on a loud contrasting background.

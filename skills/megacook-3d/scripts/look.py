@@ -7,7 +7,7 @@
 
   uv run look.py shot.png --bar pro1.jpg pro2.jpg     what is wrong with it, and does it stand beside the bar
   uv run look.py shot.png --bar .. --match ref.png    also: where does it depart from the reference
-  uv run look.py clip.motion.png --lens motion        a sheet made by motion.py
+  uv run look.py strips.png --lens motion             rows of consecutive frames, one row per suspicious spot
 
 One question at a time is the point: four narrow questions find what "is it good?" does not (see looking.md for
 the numbers). The gate asks the neutral question, and asks it about the bar too, so its score has a scale.
@@ -41,7 +41,7 @@ LENSES = {
     "surface": "Judge ONLY surfaces, light and colour in this render, going slowly over each large form and each feature: lumps, creases, seams, hard or pasted borders, smears, stretched or low-resolution texture, blur next to sharp detail, lines that are too sharp, missing direction or structure in hair, fabric and ground, empty flat areas, visible repetition; light and shade that do not fit the scene; one tint over everything, or colours that shout. Ignore pose and proportions.",
 }
 MATCH = "The first picture is the reference, the second is an attempt to reproduce its design. Judge ONLY where the second departs from the first. Go feature by feature (outline, proportions, each eye, brows, mouth, nose, ears, hands, every garment and object, colours, the way each surface lies): what is the shape in the first, what is it in the second. Cleaner is not a fault; different, blander or less alive is."
-MOTION = "This sheet comes from a motion detector run on a finished clip. Top: where the picture jerks (red). Each row: eight consecutive frames at one of the worst spots. Judge ONLY motion. Name the thing that moves in each row and decide whether something real would move like that within a third of a second: does it have a cause (wind, step, blow, fire, a fast turn), or does it tremble, snap, pop, slide or fly by itself?"
+MOTION = "This sheet comes from a finished clip. Each row shows consecutive frames at one spot where the picture jerks. Judge ONLY motion. Name the thing that moves in each row and decide whether something real would move like that within a third of a second: does it have a cause (wind, step, blow, fire, a fast turn), or does it tremble, snap, pop, slide or fly by itself?"
 LEDGER = "Independent critics looked at successive rounds of one work. Join their findings into the list of faults that are still open in the last round, one entry per real fault, however differently it was worded. A fault belongs to every round in which anyone named it, also when an attempt to repair it left the same thing wrong in another way. Rank by damage to the whole for a demanding client who sees the work for the first time, main subject before props and background. At most 8 entries."
 LEDGER_ANSWER = '\n\nAnswer with exactly one JSON object: {"open": [{"where": "...", "what": "...", "rounds": [1, 3, 4]}, ...]}'
 ANSWER = '\n\nFinish with exactly one JSON object on its own, nothing after it: {"ship": true or false, "score": 0-10 against top studio work, "defects": [{"where": "...", "what": "...", "severity": 0-10}, ...]} with at most 6 defects ranked by how much they damage the result.'
