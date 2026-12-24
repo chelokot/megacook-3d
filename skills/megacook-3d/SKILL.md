@@ -1,88 +1,90 @@
 ---
 name: megacook-3d
 description: >-
-  Tech-agnostic, high-craft 3D modeling, scene, shader, animation, and game-visual pipeline driven by a patched Gauntlet Loop. Use whenever the user asks to create, match, upgrade, or unslop 3D scenes, characters, worlds, shaders, animations, or game art in any engine or tool (Blender, Three.js/WebGPU, Godot, Unreal, CAD, SDF sculpting, or neural-3D hybrids) to eliminate AI slop, primitive ceilings, slow render loops, metric overfitting, and early self-declared victory.
+  Long autonomous loop for making 3D that a demanding human would call great: characters, worlds, props, shaders, animation, films and game visuals, in any engine or language, procedural by default. Use whenever the user asks to create, match, rework, animate or unslop anything 3D, or complains that a render looks bad, plastic, dead, jerky, clipped, flat or like AI slop. Brings the questions, critics and measurements that expose defects an agent has on screen and does not report, so that it finds and fixes them itself for hours without the user pointing at them.
 license: MIT
-compatibility: Compatible with Claude Code, Codex, Antigravity, Cursor, and OpenCode. Optional Python 3.10+ (Pillow, numpy) and ffmpeg for bundled QA scripts.
+compatibility: Any agent with a shell. Bundled tools run with uv (Python 3.10+); look.py needs the claude or codex CLI.
 metadata:
   author: chelokot
-  version: "1.1.0"
+  version: "2.0.0"
   repository: https://github.com/chelokot/megacook-3d
 ---
 
 # megacook-3d
 
-Build 3D scenes, models, shaders, animations, and game visuals that beat an external studio-grade bar instead of settling for "first valid render."
+**You see much more than you report.** In the sessions behind this skill, 61 of 76 traceable user complaints were about something on a picture the agent had already opened, and had praised or passed over in silence. A fresh copy of the same model, asked properly, names most of those defects in seconds. The skill of the hands was there too: once told "B is bad", the agent made B good.
 
-## Non-Negotiables
+So the user was doing one job: saying what is bad. Take that job over. Everything here serves it.
 
-1. **Evidence precedes opinion:** `rendered pixels / execution / measurements > tests > build > model opinion`. Reading source, checking filenames, or seeing thumbnails never counts as visual inspection.
-2. **Full frame, in motion, next to the real thing:** Judge the deliverable the way the viewer meets it: the full uncropped frame at delivery framing (and the clip, if it moves), side by side at the same size with the best real reference. Crops only localize defects. Never claim "passes as real" or "beats the bar" from crops or isolated assets.
-3. **10-second loop before craft:** Never iterate visuals on a 2–5 minute CPU path-trace loop. Fix iteration latency first (GPU backend, real-time viewport/WebGL/engine preview, region crops, low-spp proxies) so a full look takes `<= 10–30 s`.
-4. **Never lock into one tool by habit:** Choose the strongest geometry representation and render stack for the specific task. Scripting primitives in Blender or GDScript has a hard plasticine ceiling; break out of it early.
-5. **Never self-grade, and label every image honestly:** The builder cannot declare visual victory; every milestone passes an independent, fresh-context **Blind Critic** against an external bar. Every image or clip you show, intermediate or final, opens with a one-line verdict against the bar ("still reads as CG: flat exposure, dead street"). No celebratory framing unless the full-frame blind jury agrees. If an experiment is worse than canon, say so before the user finds it.
-6. **Done means the bar is met:** Tests, validators, zero pops and clean invariants are necessary, never sufficient. Work ends only when the full-frame blind comparison ties or beats the bar at every relevant scale (full frame, close-up, gameplay pixel size, in motion), or when the user stops it or their stated budget runs out. A round count is never a reason to deliver.
-7. **Anchors first, coarse-to-fine:** Win the 1–3 perceptual anchors that carry the feeling (see Phase 0A) before anything secondary. Within each: silhouette & massing -> motivated lighting & values -> materials & surface story -> secondary/micro details -> motion & sound.
-8. **Pivot the method, never the approved form:** When a representation or stack hits its ceiling, replace it without sunk-cost guilt, but never discard the user's approved forms, proportions or taste decisions. A new representation must first reproduce the approved form and win a blind A/B on the anchor before it replaces canon.
-9. **Asset policy is a constraint:** Record what the user allows (stock, CC0, neural-generated, scans, mocap, recorded audio). If they forbid something, never use it and never recommend it as an option.
-10. **Anti-cheat integrity:** No hidden fill-light soup, camera-only projections, single-angle micro-splats, or hero-only hardcoding unless the user explicitly asks for a 2D matte/projection.
+## Why you miss it
 
-## Workflow Phases (Progressive Disclosure)
+- **Tunnel.** After an edit you look at whether the edit landed. You see the fixed collar and not the broken neck above it.
+- **Relief.** You compare with your own previous, worse version. "Finally alive, best frame of the project" was written minutes before the user named five defects in that frame.
+- **Wrong picture.** Twelve small tiles hide what one large crop shouts. Sparse stills cannot show trembling. A stale render shows nothing at all.
+- **Your repair is the new defect.** The solver that removes clipping makes the hands shake; the cut that reaches zero intersections flattens the skull.
+- **Named, then shipped.** A defect listed as "minor, later" three times is the thing the user will open with.
 
-Load each reference file **only when entering that phase** to keep context lean.
+None of this is cured by trying harder or by promising to be critical. It is cured by a different question, in a fresh context, next to a real rival.
 
-| Phase | Goal | Read On Entry |
-| --- | --- | --- |
-| **0A · Decode & Bar** | Translate the raw prompt into an essence statement, perceptual anchors and senior design vocabulary, hunt top-1% references, record the asset policy, lock identity if reworking. | [references/design-lexicon.md](./references/design-lexicon.md) |
-| **0B · Tech Recon** | Inspect hardware/GPU/tools, research SOTA representations & engines, pick the stack + build a `<= 30 s` capture harness. | [references/tech-recon.md](./references/tech-recon.md) |
-| **1 · Massing & Bakeoff** | Decompose into disjoint modules/seeds; the lead builds the anchors. On creative forks or stuck elements, run a parallel V1–V4 divergent bakeoff before editing canon. | [references/swarm-and-bakeoff.md](./references/swarm-and-bakeoff.md) |
-| **2 · 3D Gauntlet Loop** | Gestalt look -> build -> render full-frame + multi-view evidence -> fresh-context Blind Critic (Gestalt + Construction + Art + Simplicity) -> audit honesty -> ratchet or pivot. | [references/gauntlet-critic.md](./references/gauntlet-critic.md) |
-| **3 · Invariants & Handoff** | Run mechanical detectors (video pops, frame statistics against footage, NaN pixels, foot-slide in every locomotion mode, FPS-invariant sim, GLB validation, real runtime FPS) and deliver honest visual proof. | [references/invariants.md](./references/invariants.md) |
+## Before building
 
-## Execution Loop
+Write `work/brief.md`, one page, and keep it true:
 
-### Phase 0A — Decode, Essence & External Bar
-1. **Essence statement:** One sentence naming the target feeling in the user's own words, made physical (e.g. "the stomach drop when stepping onto a ledge 20 m above traffic", "a face whose eyes are alive"). Write it at the top of `work/brief.md`.
-2. **Perceptual anchors:** Name the 1–3 things that carry that feeling (characters: eyes, lids, sockets and cheeks, then expression, then hands; first-person motion: exposure and drop, body weight and contact, camera and photographic statistics). Gates run on the anchors first; no effort goes to secondary assets while an anchor still loses. If unsure, ask the user one question: "what matters most here?"
-3. **Decode rough intent in <= 5 lines:** Map colloquial requests ("make it magical / darker / alive / not plastic / soulful") to concrete visual axes and surface hidden pitfalls.
-4. **Build a Bar the agent can lose to:** Gather 3–6 real top-1% references in the exact genre/medium (or generate 3–4 concept anchors strictly for mood/palette/proportion, never copying nonsensical 2D construction literally into 3D). Save them under `work/ref/`. If the user asks to "match, then exceed", run two gates: match the reference, then beat it at every scale.
-5. **Asset policy:** Record in `brief.md` which asset sources are allowed. Default: everything self-authored or procedural unless the user allows more.
-6. **Identity Lock (for reworks):** Capture `00-baseline` from fixed cameras first. Identity comes from the user's references and the user's explicit approvals, never from "the last attempt" or "better than the latest regression". Log every user verdict verbatim with a date in `work/verdicts.md`.
+1. **The feeling**, in the user's words, made physical. Then the one to three **anchors** that carry it (the face; the drop under the ledge; the weight of the cape). Anchors get the best hours.
+2. **The bar.** At least ten frames, and clips if it moves, of the best finished work of this kind, saved to disk. Real releases, films, photographs. Never your own past version and never a concept you generated.
+3. **Order of goals** when wishes conflict. "Like the reference, but better, and more expressive" is three gates in a row: match, then clean, then exceed.
+4. **Sources.** Procedural by default, see [procedural.md](./references/procedural.md). Whatever the user forbade is gone, also as a suggestion.
+5. **The form it is used in**: the exact command, window, frame rate, device and viewing size. Speed and render cost are part of quality.
 
-### Phase 0B — Tech Recon & Fast Loop
-1. **Audit the machine first:** Check available GPU/VRAM, remote render host, installed engines/DCCs, and local/API 3D generators before choosing a stack.
-2. **Pick the best representation for the job** (see [references/tech-recon.md](./references/tech-recon.md)), filtered by the asset policy.
-3. **Lock a deterministic capture harness:** Fixed camera config (`frame.cfg` or script) including the delivery framing, one-command render + contact sheet (`scripts/contact_sheet.py`), and repeatable seed(s). Confirm one check renders in `<= 30 s`.
-4. **Time-box infrastructure:** Build pipelines, scorers and libraries only as far as the next visible anchor improvement needs. Show the first honest anchor improvement within about 30–45 minutes; never spend an hour with no visible delta.
+Then get the time from edit to honest picture under about ten seconds. Everything after this is a number of looks per hour.
 
-### Phase 1 — Anchors, Coarse-to-Fine & Divergent Bakeoff
-1. **The lead owns the anchors:** Do the taste-critical anchor work yourself. Delegate infrastructure, mechanical leaves and blind critics. Every builder child renders and inspects its own output through the shared harness and returns a before/after sheet with a verdict; its scope fits one context.
-2. **Partition cleanly:** Split large scenes into independent modules with isolated RNG streams and disjoint file ownership. Never unleash an uncoordinated swarm on one shared scene file.
-3. **Verify big shapes first:** Inspect silhouette, multi-angle turnaround (front/side/back/top/3-4 + gameplay pixel scale), and greyscale value grouping before adding fine detail.
-4. **Divergent Bakeoff when stuck or exploring look-dev:** Spawn 3–4 throwaway variants (different lighting/geometry/shader theses, not reskins) + single-factor ablations in isolated copies, compare on one sheet/HTML canvas, audit the winner for shortcuts, then generalize cleanly into canon.
+## The loop
 
-### Phase 2 — The Patched 3D Gauntlet Loop
-Repeat per milestone (anchor, hero asset, look-dev, final integration):
+Run it for as long as you were given: hours, a day. A finished round is not a reason to stop or to report.
 
-0. **Gestalt look:** Put the full frame (and clip) next to the reference at the same size. Write 3–5 plain lines: what a layperson notices in the first second, and where the feeling breaks. Only then list defects, ranked by damage to the anchor.
-1. **Build / Revise:** Address only the top 1–3 defects from the previous critique. Keep each revision reproducible (never overwrite baseline).
-2. **Capture Evidence Pack:** Use [scripts/contact_sheet.py](./scripts/contact_sheet.py) to produce:
-   - Full frames at delivery framing first, then multi-view sheet + `2x` native crops of joints/contacts/problem zones + `--notan` luminance strip.
-   - For blind evaluation: `--blind` shuffled unlabeled A/B sheet with identical framing and scale per tile (candidate vs bar, before vs after, or complex vs simpler), key saved separately, neutral file names only.
-3. **Blind Critic (fresh subagent, zero builder context):** Pass *only* the unlabeled images and the prompt from [references/gauntlet-critic.md](./references/gauntlet-critic.md): Gestalt first, then Construction and Art with the simplicity challenge.
-4. **Tech-Director Audit & Ratchet:**
-   - Open every cited view yourself. Verify zero cheats (alternative angles, held-out seeds, scene graph/lights/materials) and that every child's materials, textures and clips are actually wired in the final render.
-   - Keep only changes that beat the previous state. Revert regressions immediately.
-   - **Mechanical pivot trigger:** If the full-frame blind jury separates the candidate from the reference with high confidence, or ranks it last, in 2 consecutive rounds, pivot: return to Phase 0B and run the new representation as an isolated bakeoff that first reproduces the approved form. Do not wait for the user to complain. If the blocker is a taste fork, ask the user with options that respect every stated constraint.
-5. **"That's not it" protocol:** When the user says it does not feel right, stop building. Look at full frames next to the reference, rewrite the essence statement and anchors in `brief.md`, confirm them in one line, then resume.
+1. **Look with fresh eyes.** Full frame at delivery size, large crops of the anchors, the clip through the motion detector:
+   ```
+   uv run scripts/look.py shot.png face.png --bar bar/*.jpg --match reference.png
+   uv run scripts/motion.py clip.mp4 -o work/motion && uv run scripts/look.py work/motion/clip.motion.png --lens motion
+   ```
+   Four critics with empty context judge one thing each, a fifth is asked whether to show it to the client, and the same is asked about the bar. How to look, and what critics still miss: [looking.md](./references/looking.md).
+2. **Look yourself, second.** Beside the rival at the same size. Write the worst thing in the frame before you think about your last edit. Then: *the user has just replied "this is bad": what do they mean?*
+3. **Take the worst, not the nearest.** One ledger, `work/open.md`, across all rounds. The top line is the work, even when it is hard and something else is fun. A thing named twice blocks delivery.
+4. **Find the cause, and fix the whole class.** Where is the first stage at which it is wrong? What else was built the same way: the other hand, the other clips, every user of that shader?
+5. **Prove the picture is new**, then look again, at the fix and at what the fix touched. A jump in one element turns its neighbours into defects; rank again.
+6. **Measure what eyes adapt to**: proportions, distances, jerk, contact, colour. [measuring.md](./references/measuring.md). A number that a real example would fail is a compass and never a gate.
+7. **Keep the best, not the latest.** Same view, before and after, unlabelled, to a fresh judge. If it lost, revert.
 
-### Phase 3 — Mechanical Invariants & Delivery
-Before presenting, run the automated checks from [references/invariants.md](./references/invariants.md) that static vision misses. They are necessary, never sufficient (Non-Negotiable 6):
-- **Motion / Video:** [scripts/video_pops.py](./scripts/video_pops.py) on every clip; foot-slide on every locomotion mode, airborne secondary motion, landings, IK target continuity, clearance across every garment and limb pair, FPS-invariance (30 vs 144 FPS).
-- **Photoreal / footage-matching:** [scripts/frame_stats.py](./scripts/frame_stats.py) against reference footage (luminance percentiles, shadow floor, clipping, saturation, sharpness, noise) as a compass; the full-frame blind jury stays the gate.
-- **Render / Asset:** Clipped/NaN pixels, non-manifold/unused-UV/glTF validation + clean round-trip re-import, and real-time runtime FPS/cold-start in an isolated display when targeting interactive apps.
-- **Audio (if present):** Compare onset, envelope, spectral tilt and stereo field against a reference recording, not only loudness and spectrogram sanity. Noise-generator ambience reads as synthetic; ship fewer, cleaner sounds.
-- **Present to user:** Lead with the honest verdict and the remaining gap, then 1 compact full-frame before/after next to the reference + `2x` crop sheet (or one local HTML gallery for `> 3` options), the key measured numbers, and exact output paths.
+**Leap when rounds stop paying.** Two attempts at one defect with no clear gain, or several unrelated tells at once (grey shade, flat contrast, plastic skin), mean the method is wrong and not its parameters. Replace the representation, the light, or the source of the motion. The largest gains on record all look like this: a path tracer beat two days of tuning in forty minutes; giving the cape a drawn target shape beat every spring constant in nine. Ask it on purpose every few rounds: *what would make this ten times better, and what am I assuming that forbids it?*
 
-### Context Hygiene
-Inspect downscaled sheets; read native-size crops only where a defect is suspected; hand bulk image inspection to critics. Keep `brief.md` and `verdicts.md` current so compaction never loses the essence, anchors, policy or the user's verdicts.
+**A complaint that comes back means you measured the wrong thing.** The user's impression is a fact; their explanation, and yours, is a guess. List everything that could cause the impression, measure all of it in the view they saw, and only then edit.
+
+Working through a whole day, using other agents, and surviving context loss: [long-run.md](./references/long-run.md).
+
+## Taste
+
+What strong work has, what gives slop away, and what people mean by "dead", "plastic", "silly" or "low resolution": [taste.md](./references/taste.md). Read it when writing the brief and again when a critic says "fine" and you are not sure.
+
+The short form: weight; a cause for every motion; a reason for every object; parts that are held by something; restraint in faces; rich colours that agree; crisp at any distance; nothing repeated, nothing random, nothing empty.
+
+## Done, and what you say
+
+You are done when fresh critics, asked the neutral question, put it level with the bar as a full frame, up close and in motion, in the form the user will run, and the ledger holds nothing that you would be embarrassed to hear from them. Green tests, zero clipping and tidy metrics are required and prove nothing about beauty. If time is left, raise the bar.
+
+- No "alive", "wow", "fixed" or "best so far" unless a fresh look said so against a rival. Your enthusiasm is worth a lot when it is earned.
+- Open with the worst thing that is still wrong, then show the work.
+- Say what your checks did not cover.
+- No full render, film or batch of hundreds before the anchors pass as stills and short strips.
+
+## Tools
+
+They run with `uv run`, or with any Python that has the packages named at the top of the file. `--help` explains each.
+
+| Tool | Answers |
+| --- | --- |
+| [look.py](./scripts/look.py) | What is wrong with this picture, ranked, and is it ready next to the bar? |
+| [motion.py](./scripts/motion.py) | Where does this clip tremble, snap, pop or skip? Gives strips of consecutive frames at the worst spots. |
+| [clash.py](./scripts/clash.py) | Which parts pass through each other, in any frame of any animation? |
+| [compass.py](./scripts/compass.py) | On which axes does this leave the distribution of real examples? Pictures, or any measurements of your own. |
+
+They are a start and not a boundary. The best instruments in these projects were written on the spot for one question, tested on a known-bad case, and thrown away.

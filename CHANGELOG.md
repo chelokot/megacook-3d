@@ -2,6 +2,27 @@
 
 All notable changes to `megacook-3d` are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-24
+
+Rewritten from evidence: four multi-day projects traced through their transcripts, and an experiment on 34 rejected pictures. The question was why an agent calls B good, hears "B is bad", agrees at once and then makes it good. In 61 of 76 traced complaints it had already opened a picture that showed the defect. Version 1.1 said "use an external bar and a blind critic", and an agent that had read it an hour earlier used its own main branch as the bar. So the rules moved from prose into the command that produces the look.
+
+### Added
+- `scripts/look.py`: four critics with empty context, one narrow question each, plus a neutral gate that also scores professional work, an optional comparison with a reference, and a log that exposes stale renders. 75% of a demanding user's complaints found, against 46% for one general question and 57% for four.
+- `scripts/motion.py`: jerk heat map of a finished clip and strips of consecutive frames at the worst spots.
+- `scripts/clash.py`: every pair of parts, every frame of every animation, for `.glb` and simulation dumps.
+- `scripts/compass.py`: position inside the distribution of real examples for pictures or any measurements, calibrated by leaving each example out, with sealed metrics.
+- `references/procedural.md`: procedural first, recordings for what is a recording, and a table of representations that make bad results hard to produce.
+- `references/long-run.md`: a day of autonomous work.
+
+### Changed
+- `SKILL.md` explains why defects go unreported and leaves the how to the model. Rituals, caps and phase gates are gone.
+- The taste reference is collected from real verdicts and translates symptoms into causes.
+- Generated meshes, textures and stock packs are no longer recommended. They need the user's word.
+
+### Removed
+- `contact_sheet.py`, `video_pops.py` and `frame_stats.py`, replaced by the tools above.
+- Lists of current products, the V1 to V4 bakeoff protocol and the swarm rules.
+
 ## [1.1.0] - 2026-12-19
 
 Lessons from the first real runs (a stylized game character and a photoreal first-person parkour demo): agents judged crops while the full frame failed, graded their own work, stopped on green tests, re-sculpted approved forms from scratch, and used assets the user had forbidden.
