@@ -23,7 +23,7 @@ Limits: one model, one user's taste, small samples, and the narrow questions for
 ## How to look
 
 1. **Few subjects, shown large.** Critics judge one picture at a time. Give the full frame as delivered, then the anchors at two to four times: face, hands, contact points, the place the user complained about last time. A contact sheet is for coverage and never for approval.
-2. **From where people will look, and from where they will not.** Back, top, below, in motion, at gameplay size, the light variant and every LOD. With covers removed: hair, hat, armour and fur hide the wrong skull.
+2. **From where people will look, and from where they will not.** Turn around the thing: back, top, below, in motion, at gameplay size, the light variant and every LOD. With covers removed: hair, hat, armour and fur hide the wrong skull.
 3. **Never alone.** A real rival of the same kind at the same size, in the same glance. "Good" without a rival means "better than before".
 4. **Reference and attempt as a pair** (`--match`) when a design must be reproduced. It is the only question that finds "cleaner, and lifeless": the mouth line that lost its bend, the eye that became a circle.
 5. **Motion as motion.** Eight consecutive frames of one spot, one row per spot. Let a measurement choose the spots, see [measuring.md](./measuring.md), and give the sheet to `look.py --lens motion`. Then watch the whole thing once in a cheap low resolution: secondary actors, transitions and the moment after the fixed moment live there.

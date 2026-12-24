@@ -2,6 +2,21 @@
 
 All notable changes to `megacook-3d` are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-24
+
+The strongest method of the earlier projects had been buried in a reference file as "a compass": find the five most primitive checks in which yours differs from real footage, repair all five, measure again, find the next five. In an eight-hour run with 2.0 the agent read it and never measured, and the result was called boring and unreal.
+
+### Added
+- `scripts/gap.py`: about fifty primitive numbers for every frame (tone, colour, detail, structure, movement, change in time, sound), real ones and yours prepared alike; prints the five furthest gaps as separate facts with the moments to look at, how often a real one is outside, and earlier fives that came back. Several families of examples, your own numbers, and as a second layer blind questions about what only eyes can count.
+- "The next five" as the main loop in `SKILL.md`, in the definition of done and in the report.
+- Looking from other sides as a step of its own. Clipping and physics, with conservation of momentum and energy, checked by a program everywhere.
+- One minute that gives the feeling before anything is widened; a test player that reaches the end before anything is polished.
+- For games: play with real keys and mouse within the first hour, and an automatic run of the whole route at many frame rates. In a trial these found the four worst faults, and no film showed them.
+
+### Changed
+- `measuring.md` starts with how to find a five, how to prove it and how numbers lie.
+- Sound and living motion always come from recordings.
+
 ## [2.0.0] - 2026-12-24
 
 Rewritten from evidence: a month of 3D projects traced through their transcripts, and an experiment on 34 rejected pictures. The question was why an agent calls B good, hears "B is bad", agrees at once and then makes it good. In 61 of 76 traced complaints it had already opened a picture that showed the defect. Version 1.1 said "use an external bar and a blind critic", and an agent that had read it an hour earlier used its own main branch as the bar. So the rules moved from prose into the command that produces the look.

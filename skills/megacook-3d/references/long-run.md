@@ -4,16 +4,18 @@ The user hands over a wish and wants to come back to something that surprises th
 
 ## Memory outside your head
 
-Your context will be compacted several times. Four things carry the work, and they are read at the start of every round:
+Your context will be compacted several times. Five things carry the work, and they are read at the start of every round:
 
 - `work/brief.md`: feeling, anchors, bar, order of goals, sources, form of delivery.
 - `looks.jsonl`: what critics said in every round, written by `look.py`, which prints the open faults from it. Always run it from the same folder. Add what you or the user noticed as a question of its own (`--lens`), and call a fault closed when a fresh critic stops naming it, not when you have edited it.
+- `gaps.jsonl` and the real sources: every five found so far and how many numbers are outside, round by round, written by `gap.py`.
 - `work/verdicts.md`: the user's words, exact.
 - `work/best/`: the best state so far with its pictures and the command that rebuilds it.
 
 ## Rhythm
 
-- **First hour**: bar on disk, a cheap honest look for each question, first honest frame of the anchor beside a rival. A pipeline without a picture after an hour is a warning.
+- **First hour**: real sources and the bar on disk, a cheap honest look for each question, first honest frame of the anchor beside a rival. A pipeline without a picture after an hour is a warning.
+- **By a quarter of the time**: one minute that already gives the feeling, and its first five. From then on a five every hour or two, and new numbers of your own as soon as the built-in ones are used up.
 - **Then rounds**, small enough to look after each edit. Fresh critics on every candidate you would otherwise call good; they cost seconds.
 - **Every few rounds step back.** Full frame, first second, from the start of the clip. What is the worst thing *now*? Are you polishing what you like doing? What would the leap be?
 - **At night too.** Long renders run while you improve something else. When one finishes, look at it before starting the next.

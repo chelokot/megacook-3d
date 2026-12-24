@@ -15,6 +15,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: python3 -m pip install pillow
+        run: python3 -m pip install pillow numpy opencv-python-headless && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Run skill validation and script tests
         run: python3 -m unittest discover -s tests -v

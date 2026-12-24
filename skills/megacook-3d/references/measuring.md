@@ -2,24 +2,40 @@
 
 Defects that agents caught by themselves were almost never caught by one more look at the same sheet. They were caught when a **second source** disagreed: a number, another renderer, another variant, a count of outputs, a comparison of two things that should be equal. Create second sources on purpose.
 
-## Against the distribution of real examples
+## The next five, in detail
 
-Taste says "looks fine". A table of real examples says "the chin is wider than on 91 of 100 people". That was the difference between five rounds of guessing and one correct edit.
+The method comes from one question that a user asked: "which are the five most ridiculously primitive checks that show a strong difference between us and the distributions of real footage?" After the repair came "it got clearly better; I am sure there are more global metrics like that, look for more", and then "the next five". [gap.py](../scripts/gap.py) is that loop.
 
-1. Collect many independent real examples: faces, buildings, gaits, frames of released games. Fifteen or more; ten frames from one video are one example.
-2. Measure many things about each, on the final picture or the final motion as the viewer gets them, not on your source parameters. A landmark model, a segmentation, a pose estimator or a depth model turns pictures into tables.
-3. Measure yours the same way and sort by how far outside it is, in units of the spread of the real ones. Then put each real example through the same test against the others: that tells how many outliers are normal.
-4. Compare with each *family* separately when the style is a mix. Stylised between photo, game and cartoon is fine; outside all three is a defect.
-5. Behaviour too. In 65,000 real frames of smiling, the invented smirk that felt creepy occurred zero times.
+How well do primitive numbers see? Four computer-made rooftop films whose user had given a verdict, against seven real clips, 142 built-in values, all from one run:
 
-**What the numbers cannot do.** A demo once stood inside the real range on 34 of 34 metrics and still looked like a cartoon, while a real clip measured against the others failed 10 to 21 of them. Therefore:
+| Film | Verdict | Outside |
+| --- | --- | --- |
+| Lovely night city, eight hours, never measured | "no hyperrealism, boring" | 74 |
+| First demo | "that's NOT it!" | 56 |
+| Tuned by three fives | "clearly better", still "fully CG" | 49 |
+| Path traced, checked against the same numbers | "wild, shock" | 45 |
+| A real clip against the others | | 23 to 78, usually 35 |
 
-- Count outliers against how often real ones have them, never against zero. Fewer than any real example means tuned to the metrics.
-- Keep some metrics sealed. If the open ones improve and the sealed ones get worse, you painted over it.
-- Fix in the layer where the cause is. A light problem closed by colour grading passes the metric and stays a light problem.
-- Structure separates real from synthetic better than colour: disorder of directions, how alike neighbours are, where detail sits in the frame.
-- **Never let an optimiser set lights, colours or details from a picture.** A pixel loss rewards blur and hides its corrections in lamps and tints. Six hours of it brought no praise; the 22 fill lamps it left erased all shade for another day. Use it to see where to look.
-- Compass for direction, eyes for the verdict.
+The order is the user's. The real clip at 78 is why nobody should count to zero.
+
+**Primitive first.** Brightness, black and white, contrast, colour by shadow and light, sharpness, noise, straight lines, order, sameness, stillness, loudness. An eye reads these before it knows what the picture shows.
+
+**Then invent.** Ideas that worked: the share of nearly colourless pixels; long straight lines per frame; whether small details point in the same direction; how alike neighbouring details are; the hue of midtones; whether detail sits at the sides or in the centre; how much of the movement one flat shift explains; how fast sharpness and colour change. For a face: distances between landmarks, brightness of the eye against the skin, how much one face differs between shots. For a walk: slip of the planted foot, time in the air, sway of the head. For a place: exact copies in a frame, things per square metre.
+
+**Prepare both sides the same way**: one decoder, one size, one frame rate, similar compression, similar light, similar speed of the camera. Two decoders once gave 51 and 60 for the same frame, and black pixels fell from 6.7% to 0.8% when that was repaired. Check your tool on a frame whose values you know.
+
+**Is it real?** Keep a few takes of every real source apart, search on the rest, and believe a difference that also holds on those you kept. Look whether it comes from one place: leave out the first seconds, split yours in thirds.
+
+**Second layer, what only eyes can count.** `--questions` asks a fresh model the same questions about every source without telling which is yours: metres of air under the feet, different actions in ten seconds, exact copies, how believable the weakest contact is. Let a fresh model invent the questions from the real sources and the wish. It finds boredom and missing danger, which no pixel shows. It adds to the primitive numbers and never replaces them.
+
+**Sound the same way**: level of events against the background, rumble, hiss, silence, sudden starts, against recordings of the real place. Nobody in this loop can hear, so say so.
+
+How numbers lie:
+
+- They are closed in the wrong layer. Grey materials "repaired" by tinting the shadows pass, and move the picture towards a drawing. Repair the light that is missing. After every five, show old and new blind, side by side.
+- A gap may be the habit of a few sources. More sources, and other people.
+- **Never let an optimiser set lights, colours or details from a picture.** A pixel loss rewards blur and hides its corrections in lamps and tints. Six hours of it brought no praise; the 22 fill lamps it left erased all shade for another day.
+- Behaviour too has a distribution. In 65,000 real frames of smiling, the invented smirk that felt creepy occurred zero times.
 
 ## One shape against another
 
@@ -31,6 +47,7 @@ Taste says "looks fine". A table of real examples says "the chin is wider than o
 
 ## Motion
 
+- **The laws of conservation are the test.** A body in the air follows one parabola and keeps its angular momentum: arms that swing turn the trunk the other way. On the ground every change of momentum comes through a contact, so a push needs a foot, a stop needs a slide or a step, a landing needs a bend that takes the energy. Hair, cloth and ropes lose energy unless wind or the body gives it. Compute momentum, angular momentum and energy of the whole and of the loose parts for each frame, and list every jump that no contact, gravity or wind explains.
 - **Every motion needs a cause.** Compute acceleration beyond what the driver, gravity, wind and contacts can produce, and normalise by it. A fixed threshold chosen by feel reported zero bad frames in a shot where 94 of 96 moved a braid without any cause.
 - **Measure in the frame the viewer uses.** Attached parts relative to their parent, amplitude and number of reversals. A nose looked still in the world and moved 0.75 cm on the face, 78 reversals. Better than lowering an amplitude is removing the possibility: fuse the part.
 - **Contacts**: planted feet, gripping hands and seated bodies have zero slip against what they touch, in every mode, turn, start, stop and landing.
