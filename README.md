@@ -1,6 +1,6 @@
 # megacook-3d
 
-[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.1-blue.svg)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![Agent Skills Spec](https://img.shields.io/badge/spec-agentskills.io-purple.svg)](https://agentskills.io/specification)
 

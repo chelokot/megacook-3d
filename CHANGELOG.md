@@ -2,6 +2,11 @@
 
 All notable changes to `megacook-3d` are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [2.1.1] - 2026-12-24
+
+### Added
+- `procedural.md`: a few examples of how missing light shows in a real-time picture (things that hover, water like plastic, fire like a sticker, a flat white sun), as a way of looking and not as a checklist.
+
 ## [2.1.0] - 2026-12-24
 
 The strongest method of the earlier projects had been buried in a reference file as "a compass": find the five most primitive checks in which yours differs from real footage, repair all five, measure again, find the next five. In an eight-hour run with 2.0 the agent read it and never measured, and the result was called boring and unreal.
