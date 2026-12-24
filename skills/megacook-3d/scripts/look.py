@@ -94,7 +94,7 @@ def show_ledger(rows: list[dict], ask: Callable[[str], str]) -> None:
     print("\nstill open, worst first:")
     for number, fault in enumerate(parsed(ask(f"{LEDGER}\n\nThe last round is {latest}.\n{findings}{LEDGER_ANSWER}"), "open")["open"], 1):
         print(f"  {number}. [named in round {', '.join(map(str, sorted(set(fault['rounds']))))}] {fault['where']}: {fault['what']}")
-    print("Named in several rounds means that repairs did not reach the cause: make it another way, before anything new.")
+    print("Take the first one alone until a fresh look stops naming it. Named in several rounds means that repairs did not reach the cause: make it another way.")
 
 
 def main() -> None:

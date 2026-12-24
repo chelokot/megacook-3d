@@ -27,7 +27,7 @@ Limits: one model, one user's taste, small samples, and the narrow questions for
 3. **Never alone.** A real rival of the same kind at the same size, in the same glance. "Good" without a rival means "better than before".
 4. **Reference and attempt as a pair** (`--match`) when a design must be reproduced. It is the only question that finds "cleaner, and lifeless": the mouth line that lost its bend, the eye that became a circle.
 5. **Motion as motion.** Eight consecutive frames of one spot, one row per spot. `motion.py` chooses the spots without knowing the scene. Then watch the whole thing once in a cheap low resolution: secondary actors, transitions and the moment after the fixed moment live there.
-6. **Two skeptics before a milestone.** Another vendor's model sees other things and scores 20 points apart (`--with codex`).
+6. **Two skeptics before a milestone.** Another vendor's model sees other things (`--with codex`). Its score has another scale: GPT passed at 8 of 10 a frame that Claude refused three times out of three, so compare scores within one judge only, and take from the other one its findings.
 
 Critics return more findings than you should fix, so `look.py` joins them into a short list with the rounds in which each was named. An anchor goes before the background. Check a finding on the picture before you believe it: about the image they are mostly right, about the cause mostly guessing.
 
