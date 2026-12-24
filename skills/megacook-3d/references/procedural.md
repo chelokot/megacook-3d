@@ -22,16 +22,20 @@ This is the largest lever you have. When a form refuses to become good in two ro
 | Folds, lobes, foam, popcorn, bark | Volumes with overlap and warping | A radial or height function cannot fold over itself |
 | Machines, furniture, buildings, armour | Real construction: profiles, bevels, thickness, joints that could be built; outlines traced from the drawing | Boxes with details stuck on |
 | Cities, forests, gravel, crowds | Grammars and instancing with real geometry near and far, rooms behind windows | Clones; critics find the repeated crate first |
-| Surfaces | Functions of position: crisp vector-like edges plus fractal fine grain, layered by cause | Any bitmap stretched over a large thing. Low resolution next to sharp is the ugliest single defect |
+| Surfaces | Functions of position: crisp vector-like edges plus fractal fine grain, layered by cause | A bitmap stretched over a large thing, or noise without structure. Low resolution next to sharp is the ugliest single defect; dense tiles painted by code are fine |
 | Fire, smoke, clouds, water | Fields with structure at several scales, lit by the scene and lighting it | Soft sprites and blurred blobs |
 
 Two habits: build one example to the end before writing the generator, because one finished example teaches more than any brief; and separate the program from the dress (architecture in code, culture in a table), which made fifty distinct halls out of five.
 
 **Settle the look on five to ten very different items before you make hundreds.**
 
+**Neighbours join by construction.** Things that repeat side by side read one function of world position and the state of their neighbours, so seams cannot exist. Twelve farms became one landscape that way.
+
+**If several neighbouring parts are all weak, the thing that should join them is missing.** Rebuild the group as one object: one rock with a trunk growing out of it instead of seventeen stones and a stump.
+
 ## Light before surface
 
-Most of "plastic", "flat", "computer" and "grey" is light. Before tuning materials, render one frame with the strongest light transport you have: bounces, soft contact, coloured shade, a real sky. If that frame jumps, stop tuning and bring the real thing closer to it. If it does not, the problem is form or surface. Lights have sources in the scene. Expose for the subject and let shadows have colour.
+Most of "plastic", "flat", "computer" and "grey" is light. Before tuning materials, render one frame with the strongest light transport you have: bounces, soft contact, coloured shade, a real sky. If that frame jumps, stop tuning and bring the real thing closer to it. If it does not, the problem is form or surface. Lights have sources in the scene. Expose for the subject and let shadows have colour. Night is a few large, weak, cool fills and small warm sources that one can see, with real darkness between them and no lamp glued to the hero; measure the clipped and the black area, because agents swing from one to the other.
 
 In real time: hardware ray tracing, caching light in a static world, or baking are all within reach, and an offline frame of the same scene is the truth to compare with. Compile materials from one source instead of writing them twice.
 
@@ -41,20 +45,12 @@ In real time: hardware ray tracing, caching light in a static world, or baking a
 - Direction: hair, fur, wood, fabric, brushed metal and grass lie along something.
 - Borders between materials are events: pressed, sewn, rusted, grown over. A straight pasted edge is a tell.
 - Same amount of detail per screen area on everything that stands side by side.
+- When a surface looks flat, soapy or low in resolution, do not guess. Switch one factor off at a time (relief, gloss, each lamp, mesh, denoiser), then make four variants that differ in principle. Ten minutes of this beat a morning of explanations. Noise must move the surface and not only tint it.
+- Plants: many species and ages, dry and broken ones, colonies and bald spots, zones that blend, light through the leaf, darker inside. Eighty variants instead of six stamped clumps turned "poor and copy-pasted" into the loudest praise of that project, for 5% more render time.
 
 ## Motion
 
 Weight first: who carries it, on which leg, what follows late. Take timing from recordings, retarget, then correct contacts. Eyes lead the head, the head leads the body. Faces: less, symmetric within human limits, reaching the lids and cheeks. Trembling cloth is often trembling animation underneath: find the first stage where it is wrong.
-
-## Speed
-
-Looks per hour decide the result, so treat a slow loop as the first defect.
-
-- A clay view of one part beside the reference in ten seconds or less; no materials, no baking, no browser when it is not needed.
-- Use the graphics card, and check that it is really used. One project rendered on the processor for a day: 677 seconds a frame against 4.1.
-- Rebuild only what changed, cache by content, and fail loudly when something was skipped.
-- Low resolution and few samples for shape, light and motion; full quality for the frames that decide.
-- The final must be cheap where it will run. Report the slowest tenth of frames and not only the median.
 
 ## Freeze what is loved
 
@@ -70,4 +66,7 @@ What the user praised becomes data: record the motion, export the shape, save th
 - Many small lamps with a light tree in Cycles can drift in brightness and slow down: compare once without it.
 - Headless Chrome may fall back to software rendering without saying so: print the renderer name.
 - Welding vertices of a simulated mesh per frame changes their numbering and ruins motion blur and caches.
+- One shared random stream reshuffles the world when you add a stone. Give every object its own seed.
+- A lamp wider than its lantern burns a stripe and casts no shadow; parent it to the lantern. Sky at the horizon darker than the fog gives dark blobs in the gaps.
+- Sparse video keyframes make mist and night pop; force them at cuts.
 - Two heavy jobs on one card are slower than one after another, and killing a running render can hang the card.

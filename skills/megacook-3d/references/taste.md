@@ -16,6 +16,8 @@ People judge in the first second, as a whole, by resemblance ("reminds me of..."
 - **Life that nobody asked for**: a crown that bounces a little, somebody passing in the back.
 - **Boldness.** A visible jump with rough edges is welcomed more than polish of the known.
 
+Shrink the frame to 160 pixels: what does the eye meet first, second, third? If it is not your subject, change light, fog and saturation around it before you add anything.
+
 ## What gives slop away
 
 | Tell | What is usually behind it |
@@ -48,9 +50,10 @@ Users speak in symptoms. The symptom is always true; look for the cause two step
 | "long neck" and similar | The neighbours too: a short face or a forward head also makes a long neck |
 | "jerks", "ripples" | Consecutive frames; the driver underneath; aliasing in motion |
 | "empty", "boring" | Reasons and layers of depth, not the number of objects |
+| "more magical", "more beautiful" | Light, air and depth inside the same palette. Inverted colours were laughed at; new light on the old hues was chosen |
 | "make it better" on something they liked | Keep everything they liked, measured, and raise what stands beside it |
 | "how is X, by the way?" | Permission to list everything that is wrong with X. Do it without being asked |
 
 ## Reworking something that exists
 
-Photograph the start from fixed cameras. Write down what must survive (face, silhouette, palette, the motion they liked) and what was wrong with it, so that neither is lost or locked in by accident. Only the user's words make something approved. Losing the identity of a thing in the name of quality is a loss.
+Photograph the start from fixed cameras. Write down what must survive (face, silhouette, palette, the motion they liked) and what was wrong with it, so that neither is lost or locked in by accident. A doubt counts as well: "hips too wide? not sure" was filed as approved and came back nine days later as mockery. Only the user's words make something approved. Copy outlines, spacing and colours of a loved character as numbers, and improve only the craft: realistic lids and pores on cartoon heads made "mutants". Losing the identity of a thing in the name of quality is a loss.

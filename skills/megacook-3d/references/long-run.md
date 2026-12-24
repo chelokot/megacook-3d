@@ -13,7 +13,7 @@ Your context will be compacted several times. Four things carry the work, and th
 
 ## Rhythm
 
-- **First hour**: bar on disk, fast loop, first honest frame of the anchor beside a rival. A pipeline without a picture after an hour is a warning.
+- **First hour**: bar on disk, a cheap honest look for each question, first honest frame of the anchor beside a rival. A pipeline without a picture after an hour is a warning.
 - **Then rounds**, small enough to look after each edit. Fresh critics on every candidate you would otherwise call good; they cost seconds.
 - **Every few rounds step back.** Full frame, first second, from the start of the clip. What is the worst thing *now*? Are you polishing what you like doing? What would the leap be?
 - **At night too.** Long renders run while you improve something else. When one finishes, look at it before starting the next.
@@ -24,14 +24,20 @@ Stop when the skill's definition of done is met, the budget is gone, or a decisi
 ## Other agents
 
 - Critics: always fresh, never told what changed, never the author. A critic who knows the task sees the task.
-- **The lead makes the anchors.** Parallel builders added volume and never taste. Give them parts with clear borders, their own files and random streams, one finished example as the bar, the law of the round (why winners win), and the duty to render, look with the critics and return the picture with its worst remaining flaw.
+- **One owner per thing, one law for all.** Helpers with a single object made some of the best work here: a mushroom cap, a lawn, a door between roots, the clay layer that became the bar for every figure. Helpers asked to improve everything moved nothing, and good parts without a common law added up to garbage. Give each one part, the causes to find, freedom of method, four variants, one finished example as the bar and the law of the world. Spread the best result to all.
+- **Ask for files and not for behaviour**: both sketches, a sheet of every round beside the rival, the worst remaining flaw. Five of six skipped the step that left no file.
+- Land what everybody will need first, with one named owner per shared file. Otherwise it is built twice.
 - Look at what they return with the same suspicion as at your own. "Seen all, nothing to redo" was written ten minutes before the user called it slop.
 - After merging, check the assembled result: materials connected, clips wired, neighbours clear of each other.
 - Five agents rebuilding one character from scratch produced less than one agent with a fast loop.
 
+## When the user wants to choose
+
+Vary one part at a time, include the current one, neutral light, the size at which it will be seen, one system of labels. Variants must differ as thumbnails: four whole characters were "not different enough", and the same character split into face, hat, hair and clothes got ten decisions in one message. For more than three choices make one page that keeps the clicks.
+
 ## The machine is shared
 
-One queue for the graphics card. Watch disk, memory and leftover processes. Stop what you started by its id and let a running render finish. Keep the best state, delete heavy intermediates.
+Watch disk, memory and leftover processes. Stop what you started by its id and let a running render finish. Keep the best state, delete heavy intermediates.
 
 ## Before delivery
 

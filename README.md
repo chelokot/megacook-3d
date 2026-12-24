@@ -46,7 +46,9 @@ Or link `skills/megacook-3d/` into your agent's skills folder. `look.py` runs wi
 | [SKILL.md](./skills/megacook-3d/SKILL.md) | Why defects go unreported, the brief, the loop, when to leap, when it is done |
 | [looking.md](./skills/megacook-3d/references/looking.md) | The experiment, how to look, what critics still miss, blind arenas |
 | [measuring.md](./skills/megacook-3d/references/measuring.md) | Distributions of real examples, masks, motion with a cause, correctors, relations, honest checks |
-| [procedural.md](./skills/megacook-3d/references/procedural.md) | Procedural first, representations that make bad results hard, light, speed |
+| [procedural.md](./skills/megacook-3d/references/procedural.md) | Procedural first, representations that make bad results hard, light, surfaces, traps |
+| [machines.md](./skills/megacook-3d/references/machines.md) | The cheapest look that answers a question, and when to build your own renderer, compiler or detector |
+| [playable.md](./skills/megacook-3d/references/playable.md) | Games and worlds: be the player, a world that answers, one law before many hands |
 | [taste.md](./skills/megacook-3d/references/taste.md) | What strong work has, what gives slop away, what people mean by "plastic" |
 | [long-run.md](./skills/megacook-3d/references/long-run.md) | A day alone: memory on disk, rhythm, other agents, delivery |
 | [look.py](./skills/megacook-3d/scripts/look.py) | The only tool: fresh critics, the gate, and the memory of what is still open |

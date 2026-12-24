@@ -35,14 +35,15 @@ Critics return more findings than you should fix, so `look.py` joins them into a
 
 Critics missed twisted wrists, a double chin in small tiles, hard lines at the eyelids, a broken kerb, too few trees in the background, flat daylight, and an office that did not read as an office. Two habits cover most of these:
 
-- **Ask your own narrow question** about the thing this work lives on: `--lens "Would a climber hold a ledge like this? Judge only the hands and wrists."` Domain questions beat general ones for the same reason that the four lenses beat the gate.
+- **Ask your own narrow question** about the thing this work lives on: `--lens "Would a climber hold a ledge like this? Judge only the hands and wrists."` Domain questions beat general ones for the same reason that the four lenses beat the gate. For worlds and films one is always worth it: "Look only for nonsense. What lights this, what holds this, who did this, what happens before its cause?"
 - **Measure** whatever a craftsman of that field would measure: [measuring.md](./measuring.md).
 
 ## Judging between versions
 
 - Same camera, same moment, same size, neutral names, shuffled, fresh context, and **both orders**. For two pictures of equal quality the judges simply took the second one, eight times out of eight. Ask which is stronger and why, and keep the prompt frozen between rounds: softened questions and flattering crops produce false victories.
-- **The arena** is the strongest form. Your frame goes unlabelled among ten or more frames of released work in the same genre; judges from different vendors score all of them with a forced spread and give the worst thing about each. In one project a screen went from 46/58/57 to 83/83/88 in a single round, because the first round told *why the winners win* and that became the law for the next one.
-- The next round there fell to 77/76/88: every remark had been answered by adding something. Keep the best round. Answer remarks by removing first.
+- **The arena** is the strongest form. Your frame goes unlabelled among ten or more frames of released work in the same genre; judges from different vendors score all of them with a forced spread and give the worst thing about each. In one project it lifted the best entry for a screen from 73/73/78 to 83/83/88 in one round, because the first round told *why the winners win* and that became the law for the next one. Then every remark was answered by adding something, and all three judges named the crammed screen. Answer remarks by removing first.
+- **Know the noise.** The same released frame moved by 3.5 to 6.4 points between rounds with the same judge. Keep a few fixed frames in every round; a gain smaller than their drift is no gain. Three copies of one model are one judge, whatever role you give them.
+- **The arena cannot see a wrong direction.** Two hours of jury rounds improved one game a little, and the user still called it garbage. If three rounds hardly move it, stop patching and change the idea.
 - The builder's own bet on the winner carried no signal at all.
 
 ## When you are a newer model than the one measured

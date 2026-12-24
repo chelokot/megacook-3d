@@ -4,12 +4,14 @@ All notable changes to `megacook-3d` are documented here. This project follows [
 
 ## [2.0.0] - 2026-12-24
 
-Rewritten from evidence: four multi-day projects traced through their transcripts, and an experiment on 34 rejected pictures. The question was why an agent calls B good, hears "B is bad", agrees at once and then makes it good. In 61 of 76 traced complaints it had already opened a picture that showed the defect. Version 1.1 said "use an external bar and a blind critic", and an agent that had read it an hour earlier used its own main branch as the bar. So the rules moved from prose into the command that produces the look.
+Rewritten from evidence: a month of 3D projects traced through their transcripts, and an experiment on 34 rejected pictures. The question was why an agent calls B good, hears "B is bad", agrees at once and then makes it good. In 61 of 76 traced complaints it had already opened a picture that showed the defect. Version 1.1 said "use an external bar and a blind critic", and an agent that had read it an hour earlier used its own main branch as the bar. So the rules moved from prose into the command that produces the look.
 
 ### Added
 - `scripts/look.py`: four critics with empty context, one narrow question each, plus a neutral gate that also scores professional work, an optional comparison with a reference, and a warning about stale renders. 75% of a demanding user's complaints found, against 46% for one general question and 57% for four. It joins the findings of all rounds into one ranked list of what is still open, because in a trial the agent ignored a fault that critics had named round after round.
 - `references/measuring.md`: distributions of real examples, masks, motion with a cause, clipping, audits of your own correctors, and how a check that says "clean" lies. The instruments themselves are left to the model.
 - `references/procedural.md`: procedural first, recordings for what is a recording, and a table of representations that make bad results hard to produce.
+- `references/machines.md`: compute only what answers the question, what waiting really consists of, and permission to build your own machine, with examples that were checked in code and logs.
+- `references/playable.md`: games and worlds.
 - `references/long-run.md`: a day of autonomous work.
 
 ### Changed
