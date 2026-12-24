@@ -27,9 +27,9 @@ The skill is that finding turned into a working day: fresh critics with narrow q
 
 ## Does it make better pictures?
 
-Not proven yet, and here is what we know. Four agents had one hour each to improve two finished scenes without a word from a human, two with version 1.1 and two with 2.0. Blind judges from two vendors preferred the improved picture to the starting one in 15 of 16 comparisons, whichever version made it. Between the versions they were split, 14 to 10 for 2.0, which is within chance. Earlier, when the scenes were built from nothing in an hour, it was 9 to 7 for the old version.
+Not proven yet, and here is what we know. Four agents had one hour each to improve two finished scenes without a word from a human, two with version 1.1 and two with 2.0. Blind judges from two vendors preferred the improved picture to the starting one in 15 of 16 comparisons, whichever version made it. Between the versions they were split, 14 to 10 for 2.0, which is within chance. Earlier, when the scenes were built from nothing in an hour, it was 9 to 7, also for 2.0 and also within chance.
 
-What 2.0 demonstrably adds is that defects get named without the user. The trial also showed the next weakness: only a quarter of the known faults were closed completely, the rest became "better". The loop now says so.
+What 2.0 demonstrably adds is that defects get named without the user. The trial also showed the next weakness: only a quarter of the known faults were closed completely, two thirds only became "better". The loop now says so.
 
 ## Install
 
