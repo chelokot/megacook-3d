@@ -29,7 +29,7 @@ Limits: one model, one user's taste, small samples, and the narrow questions for
 5. **Motion as motion.** Eight consecutive frames of one spot, one row per spot. `motion.py` chooses the spots without knowing the scene. Then watch the whole thing once in a cheap low resolution: secondary actors, transitions and the moment after the fixed moment live there.
 6. **Two skeptics before a milestone.** Another vendor's model sees other things and scores 20 points apart (`--with codex`).
 
-Critics return more findings than you should fix. Several naming the same thing, or a thing on an anchor, goes to the top. A single 3 of 10 about a background stone does not. Check a finding on the picture before you believe it: about the image they are mostly right, about the cause mostly guessing.
+Critics return more findings than you should fix, so `look.py` joins them into a short list with the rounds in which each was named. An anchor goes before the background. Check a finding on the picture before you believe it: about the image they are mostly right, about the cause mostly guessing.
 
 ## What this still misses
 
@@ -40,7 +40,7 @@ Critics missed twisted wrists, a double chin in small tiles, hard lines at the e
 
 ## Judging between versions
 
-- Same camera, same moment, same size, neutral names, shuffled, fresh context. Ask which is stronger and why, and keep the prompt frozen between rounds: softened questions and flattering crops produce false victories.
+- Same camera, same moment, same size, neutral names, shuffled, fresh context, and **both orders**. For two pictures of equal quality the judges simply took the second one, eight times out of eight. Ask which is stronger and why, and keep the prompt frozen between rounds: softened questions and flattering crops produce false victories.
 - **The arena** is the strongest form. Your frame goes unlabelled among ten or more frames of released work in the same genre; judges from different vendors score all of them with a forced spread and give the worst thing about each. In one project a screen went from 46/58/57 to 83/83/88 in a single round, because the first round told *why the winners win* and that became the law for the next one.
 - The next round there fell to 77/76/88: every remark had been answered by adding something. Keep the best round. Answer remarks by removing first.
 - The builder's own bet on the winner carried no signal at all.

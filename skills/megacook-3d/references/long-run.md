@@ -4,12 +4,12 @@ The user hands over a wish and wants to come back to something that surprises th
 
 ## Memory outside your head
 
-Your context will be compacted several times. Four small files carry the work, and they are read at the start of every round:
+Your context will be compacted several times. Four things carry the work, and they are read at the start of every round:
 
 - `work/brief.md`: feeling, anchors, bar, order of goals, sources, form of delivery.
-- `work/open.md`: every defect anybody named, ranked, with the date, how often it was named, and the picture that shows it. It closes with a before/after crop and never with a sentence.
+- `looks.jsonl`: what critics said in every round, written by `look.py`, which prints the open faults from it. Always run it from the same folder. Add what you or the user noticed as a question of its own (`--lens`), and call a fault closed when a fresh critic stops naming it, not when you have edited it.
 - `work/verdicts.md`: the user's words, exact.
-- `work/best/`: the best state so far with its pictures and the command that rebuilds it. `looks.jsonl` beside the renders keeps what critics said.
+- `work/best/`: the best state so far with its pictures and the command that rebuilds it.
 
 ## Rhythm
 
@@ -38,7 +38,7 @@ One queue for the graphics card. Watch disk, memory and leftover processes. Stop
 1. Rebuild from nothing with the command the user will run, in the window, device and frame rate they will use; for a game, play it, and watch the neighbours of what you fixed.
 2. All variants, levels of detail, animations and states, not only the ones you worked on.
 3. Fresh critics with the neutral question, beside the bar. Motion detector on the final clip. Clash on the final model.
-4. Read `open.md` and `verdicts.md` as if you were the user.
+4. Read the open list and `verdicts.md` as if you were the user.
 
 ## The message
 

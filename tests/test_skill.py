@@ -20,8 +20,8 @@ CUBE = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)], "f4
 CUBE_FACES = np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1], [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]], "u4")
 
 
-def run(script: str, *words: object, **environment: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run([sys.executable, str(SCRIPTS / script), *map(str, words)], capture_output=True, text=True, env={**os.environ, **environment})
+def run(script: str, *words: object, cwd: Path = ROOT, **environment: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run([sys.executable, str(SCRIPTS / script), *map(str, words)], capture_output=True, text=True, cwd=cwd, env={**os.environ, **environment})
 
 
 class Scratch(unittest.TestCase):
@@ -169,6 +169,10 @@ class Look(Scratch):
 import json, sys
 content = json.loads(sys.stdin.read())["message"]["content"]
 question = content[-1]["text"]
+if "still open" in question:
+    count = question.count("neck: too long")
+    print(json.dumps({{"type": "result", "result": json.dumps({{"open": [{{"where": "neck", "what": f"{{count}} findings", "rounds": [1, 2]}}]}})}}))
+    sys.exit()
 defects = [{{"where": "neck", "what": "too long", "severity": 8}}] if "proportion in" in question else [{{"where": "sky", "what": "flat", "severity": 3}}]
 if "first picture" in question: defects = [{{"where": "mouth", "what": f"{{len(content) - 1}} pictures", "severity": 9}}]
 answer = "It holds {{together}}. " + json.dumps({{"ship": True, "score": 7, "defects": defects}})
@@ -181,15 +185,17 @@ print(json.dumps({{"type": "result", "result": answer}}))
             cv2.imwrite(str(self.tmp / f"{name}.png"), np.full((90, 160, 3), 90, np.uint8) + np.uint8(name == "pro"))
 
     def look(self, *words: object) -> subprocess.CompletedProcess[str]:
-        return run("look.py", self.tmp / "shot.png", *words, "--with", "claude", PATH=self.path)
+        return run("look.py", self.tmp / "shot.png", *words, "--with", "claude", PATH=self.path, cwd=self.tmp)
 
-    def test_findings_are_ranked_and_the_gate_scores_the_bar_too(self) -> None:
-        done = self.look("--bar", self.tmp / "pro.png", "--match", self.tmp / "pro.png")
-        self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertLess(done.stdout.index("mouth: 2 pictures"), done.stdout.index("neck: too long"))
-        self.assertLess(done.stdout.index("neck: too long"), done.stdout.index("sky: flat"))
-        self.assertIn("gate: ready to show, 7/10", done.stdout)
-        self.assertRegex(done.stdout, r"bar .*pro\.png: ready to show, 7/10")
+    def test_faults_and_scores_are_carried_from_round_to_round(self) -> None:
+        first, second = (self.look("--bar", self.tmp / "pro.png", "--match", self.tmp / "pro.png") for _ in range(2))
+        self.assertEqual(second.returncode, 0, second.stderr)
+        self.assertRegex(second.stdout, r"gate .*shot\.png: ready to show, 7/10\n  bar  .*pro\.png: ready to show, 7/10")
+        self.assertIn("neck: 1 findings", first.stdout)
+        self.assertIn("[named in round 1, 2] neck: 2 findings", second.stdout)
+        self.assertIn("gate by round: 1: 7, 2: 7", second.stdout)
+        rows = [json.loads(line) for line in (self.tmp / "looks.jsonl").read_text().splitlines()]
+        self.assertIn("2 pictures", [row for row in rows if row["lens"] == "match"][0]["defects"][0]["what"])
 
     def test_the_gate_needs_a_bar_and_a_stale_render_is_exposed(self) -> None:
         self.assertIn("the gate needs --bar", self.look().stderr)

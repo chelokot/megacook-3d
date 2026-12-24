@@ -10,9 +10,11 @@
   uv run look.py clip.motion.png --lens motion        a sheet made by motion.py
 
 One question at a time is the point: four narrow questions find what "is it good?" does not (see looking.md for
-the numbers). The gate asks the neutral question, and asks it about the bar too, so its score has a scale. Every
-answer goes to looks.jsonl beside the picture, which also exposes a render that did not change since the last
-look. Needs the claude or codex CLI.
+the numbers). The gate asks the neutral question, and asks it about the bar too, so its score has a scale.
+
+Every run is a round and is remembered in looks.jsonl in the current folder, so run it from the same place. All
+findings are joined into one ranked list of what is still open, with the rounds in which each was already named.
+Needs the claude or codex CLI.
 """
 from __future__ import annotations
 
@@ -25,6 +27,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -39,6 +42,8 @@ LENSES = {
 }
 MATCH = "The first picture is the reference, the second is an attempt to reproduce its design. Judge ONLY where the second departs from the first. Go feature by feature (outline, proportions, each eye, brows, mouth, nose, ears, hands, every garment and object, colours, the way each surface lies): what is the shape in the first, what is it in the second. Cleaner is not a fault; different, blander or less alive is."
 MOTION = "This sheet comes from a motion detector run on a finished clip. Top: where the picture jerks (red). Each row: eight consecutive frames at one of the worst spots. Judge ONLY motion. Name the thing that moves in each row and decide whether something real would move like that within a third of a second: does it have a cause (wind, step, blow, fire, a fast turn), or does it tremble, snap, pop, slide or fly by itself?"
+LEDGER = "Independent critics looked at successive rounds of one work. Join their findings into the list of faults that are still open in the last round, one entry per real fault, however differently it was worded. A fault belongs to every round in which anyone named it, also when an attempt to repair it left the same thing wrong in another way. Rank by damage to the whole for a demanding client who sees the work for the first time, main subject before props and background. At most 8 entries."
+LEDGER_ANSWER = '\n\nAnswer with exactly one JSON object: {"open": [{"where": "...", "what": "...", "rounds": [1, 3, 4]}, ...]}'
 ANSWER = '\n\nFinish with exactly one JSON object on its own, nothing after it: {"ship": true or false, "score": 0-10 against top studio work, "defects": [{"where": "...", "what": "...", "severity": 0-10}, ...]} with at most 6 defects ranked by how much they damage the result.'
 SYSTEM = "You look at images very carefully and report honestly."
 
@@ -76,11 +81,20 @@ def ask_codex(prompt: str, pictures: list[bytes], model: str | None) -> str:
         return answer.read_text()
 
 
-def verdict(text: str) -> dict:
-    found = re.findall(r'\{\s*"ship".*\}', text, re.S)
+def parsed(text: str, key: str) -> dict:
+    found = re.findall(rf'\{{\s*"{key}".*\}}', text, re.S)
     if not found:
-        raise SystemExit(f"no verdict in the answer:\n{text[-800:]}")
+        raise SystemExit(f"no {key} in the answer:\n{text[-800:]}")
     return json.loads(found[-1])
+
+
+def show_ledger(rows: list[dict], ask: Callable[[str], str]) -> None:
+    latest = rows[-1]["round"]
+    findings = "\n".join(f"round {r['round']}, {r['lens']}, severity {d['severity']}: {d['where']}: {d['what']}" for r in rows for d in r["defects"])
+    print("\nstill open, worst first:")
+    for number, fault in enumerate(parsed(ask(f"{LEDGER}\n\nThe last round is {latest}.\n{findings}{LEDGER_ANSWER}"), "open")["open"], 1):
+        print(f"  {number}. [named in round {', '.join(map(str, sorted(set(fault['rounds']))))}] {fault['where']}: {fault['what']}")
+    print("Named in several rounds means that repairs did not reach the cause: make it another way, before anything new.")
 
 
 def main() -> None:
@@ -97,29 +111,31 @@ def main() -> None:
     chosen = {k[:24]: known.get(k, k) for k in args.lens} if args.lens else {**LENSES, "gate": GATE}
     if "gate" in chosen and not args.bar:
         parser.error("the gate needs --bar: without finished professional work beside it the score has no scale")
-    log = args.pictures[0].parent / "looks.jsonl"
-    seen = {json.loads(line)["sha"] for line in log.read_text().splitlines()} if log.exists() else set()
+    log = Path("looks.jsonl")
+    past = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
+    this = past[-1]["round"] + 1 if past else 1
     sha = {p: hashlib.sha256(p.read_bytes()).hexdigest()[:16] for p in [*args.pictures, *args.bar]}
+    for picture in args.pictures:
+        if sha[picture] in {row["sha"] for row in past}:
+            print(f"{picture} is UNCHANGED since an earlier look: is the render fresh?")
     jobs = [(p, name, prompt, [jpeg(p)]) for p in args.pictures for name, prompt in chosen.items()]
     if args.match:
         jobs += [(p, "match", MATCH, [jpeg(args.match), jpeg(p)]) for p in args.pictures]
     if "gate" in chosen:
         jobs += [(p, "bar", GATE, [jpeg(p)]) for p in args.bar]
     with ThreadPoolExecutor(6) as pool:
-        answers = list(pool.map(lambda job: verdict(ask(job[2] + ANSWER, job[3], args.model)), jobs))
+        answers = list(pool.map(lambda job: parsed(ask(job[2] + ANSWER, job[3], args.model), "ship"), jobs))
+    rows = [{"round": this, "picture": str(job[0]), "sha": sha[job[0]], "lens": job[1], **answer} for job, answer in zip(jobs, answers)]
     with log.open("a") as book:
-        book.writelines(json.dumps({"picture": str(job[0]), "sha": sha[job[0]], "lens": job[1], **answer}, ensure_ascii=False) + "\n" for job, answer in zip(jobs, answers))
-    for picture in args.pictures:
-        print(f"\n{picture}{'  UNCHANGED since an earlier look: is the render fresh?' if sha[picture] in seen else ''}")
-        mine = [(job[1], answer) for job, answer in zip(jobs, answers) if job[0] == picture and job[1] != "bar"]
-        for severity, lens, defect in sorted(((d["severity"], lens, d) for lens, answer in mine for d in answer["defects"]), key=lambda row: -row[0]):
-            print(f"  {severity:>2} {lens:8} {defect['where']}: {defect['what']}")
-        for lens, answer in mine:
-            if lens == "gate":
-                print(f"  gate: {'ready to show' if answer['ship'] else 'not ready'}, {answer['score']}/10")
-    for job, answer in zip(jobs, answers):
-        if job[1] == "bar":
-            print(f"bar {job[0]}: {'ready to show' if answer['ship'] else 'not ready'}, {answer['score']}/10")
+        book.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+    print(f"round {this}")
+    for row in rows:
+        if row["lens"] in ("gate", "bar"):
+            print(f"  {row['lens']:4} {row['picture']}: {'ready to show' if row['ship'] else 'not ready'}, {row['score']}/10")
+    show_ledger([row for row in past + rows if row["lens"] != "bar"], lambda prompt: ask(prompt, [], args.model))
+    if gates := [f"{row['round']}: {row['score']}" for row in past + rows if row["lens"] == "gate"]:
+        print(f"\ngate by round: {', '.join(gates)}. When it stays flat, the method is the limit and not the parameters.")
+    print(f"every finding: {log.resolve()}")
 
 
 if __name__ == "__main__":

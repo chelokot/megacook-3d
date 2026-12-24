@@ -47,9 +47,9 @@ Run it for as long as you were given: hours, a day. A finished round is not a re
    uv run scripts/look.py shot.png face.png --bar bar/*.jpg --match reference.png
    uv run scripts/motion.py clip.mp4 -o work/motion && uv run scripts/look.py work/motion/clip.motion.png --lens motion
    ```
-   Four critics with empty context judge one thing each, a fifth is asked whether to show it to the client, and the same is asked about the bar. How to look, and what critics still miss: [looking.md](./references/looking.md).
+   Four critics with empty context judge one thing each, a fifth is asked whether to show it to the client, and the same is asked about the bar. The tool remembers every round and prints what is still open, worst first, and in how many rounds it was already named. How to look, and what critics still miss: [looking.md](./references/looking.md).
 2. **Look yourself, second.** Beside the rival at the same size. Write the worst thing in the frame before you think about your last edit. Then: *the user has just replied "this is bad": what do they mean?*
-3. **Take the worst, not the nearest.** One ledger, `work/open.md`, across all rounds. The top line is the work, even when it is hard and something else is fun. A thing named twice blocks delivery.
+3. **Take the worst, not the nearest.** The top line of that list is the work, even when it is hard and a mug or a mushroom would be fun. Something named in three rounds will not yield to a fourth patch: build that part again in another way, alone, large, beside a photograph of the real thing. In a trial of this very skill critics kept saying that the hand lay on the oar and did not hold it, and the agent moved the mug.
 4. **Find the cause, and fix the whole class.** Where is the first stage at which it is wrong? What else was built the same way: the other hand, the other clips, every user of that shader?
 5. **Prove the picture is new**, then look again, at the fix and at what the fix touched. A jump in one element turns its neighbours into defects; rank again.
 6. **Measure what eyes adapt to**: proportions, distances, jerk, contact, colour. [measuring.md](./references/measuring.md). A number that a real example would fail is a compass and never a gate.
@@ -69,7 +69,7 @@ The short form: weight; a cause for every motion; a reason for every object; par
 
 ## Done, and what you say
 
-You are done when fresh critics, asked the neutral question, put it level with the bar as a full frame, up close and in motion, in the form the user will run, and the ledger holds nothing that you would be embarrassed to hear from them. Green tests, zero clipping and tidy metrics are required and prove nothing about beauty. If time is left, raise the bar.
+You are done when fresh critics, asked the neutral question, put it level with the bar as a full frame, up close and in motion, in the form the user will run, and the open list holds nothing that you would be embarrassed to hear from them. Green tests, zero clipping and tidy metrics are required and prove nothing about beauty. If time is left, raise the bar.
 
 - No "alive", "wow", "fixed" or "best so far" unless a fresh look said so against a rival. Your enthusiasm is worth a lot when it is earned.
 - Open with the worst thing that is still wrong, then show the work.
