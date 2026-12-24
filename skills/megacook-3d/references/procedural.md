@@ -39,6 +39,15 @@ Most of "plastic", "flat", "computer" and "grey" is light. Before tuning materia
 
 In real time: hardware ray tracing, caching light in a static world, or baking are all within reach, and an offline frame of the same scene is the truth to compare with. Compile materials from one source instead of writing them twice.
 
+When a real-time picture looks fake, some piece of real light is often missing. A few common examples, to show the way of thinking:
+
+- The car seems to hover: there is no soft dark contact where the tyres meet the sand.
+- The water looks like blue plastic: it reflects nothing, and no light ripples over the stones on the bottom.
+- The fire looks like a sticker: it is no brighter than a white wall and lights nothing around it. Fix that first, then add bloom.
+- The sun is a flat white hole: brightness was cut off too early. Keep the full range to the end, then compress it softly, as film does.
+
+This is not a checklist. Your scene may need none of these, and its worst problem is probably not here. Look at the frame, ask what light would do in that place in real life, and add what is missing. A path tracer already does most of this for you, so do not paint it on top.
+
 ## Surface with a story
 
 - Large form, then what it is made of, then what happened to it. Wear, dirt and moss have causes: hands, water, feet, sun.
